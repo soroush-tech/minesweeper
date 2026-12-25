@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    // Node's built-in localStorage is undefined by default and hides jsdom's.
+    execArgv: ['--no-experimental-webstorage'],
     setupFiles: ['./setup/tests/vitest-setup.ts'],
     coverage: {
       reporter: ['text', 'html', 'lcov'],

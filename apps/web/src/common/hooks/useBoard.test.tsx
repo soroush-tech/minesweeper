@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { ReactNode } from 'react'
 import { useBoard } from './useBoard'
 import { server } from '../../service/mocks/server'
+import { useGameStore } from '../store/useGameStore'
 import { type Board } from '../../utils/generateMinesweeperGrid'
 
 const options = { rows: 9, cells: 9, mines: 10 }
@@ -27,12 +28,15 @@ const useInMemoryBoards = () =>
   )
 
 const wrapper = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    {children}
+  </QueryClientProvider>
 )
 
 describe('useBoard', () => {
   beforeEach(() => {
     created = 0
+    useGameStore.setState(useGameStore.getInitialState())
     useInMemoryBoards()
   })
 
@@ -48,5 +52,25 @@ describe('useBoard', () => {
     await act(() => result.current.changeBoard('new'))
 
     await waitFor(() => expect(result.current.result.data?.id).toBe('board-2'))
+  })
+
+  it('saves the board id and resumes it on the next mount', async () => {
+    const first = renderHook(() => useBoard(options), { wrapper })
+    await waitFor(() => expect(useGameStore.getState().boardId).toBe('board-1'))
+    first.unmount()
+
+    const { result } = renderHook(() => useBoard(options), { wrapper })
+    await waitFor(() => expect(result.current.result.data?.id).toBe('board-1'))
+    expect(created).toBe(1)
+  })
+
+  it('starts a new board when the saved one no longer exists', async () => {
+    server.use(http.get('/board/gone', () => new HttpResponse(null, { status: 404 })))
+    useGameStore.setState({ boardId: 'gone' })
+
+    const { result } = renderHook(() => useBoard(options), { wrapper })
+
+    await waitFor(() => expect(result.current.result.data?.id).toBe('board-1'))
+    await waitFor(() => expect(useGameStore.getState().boardId).toBe('board-1'))
   })
 })

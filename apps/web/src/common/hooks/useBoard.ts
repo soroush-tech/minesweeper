@@ -1,10 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Options } from '../../utils/generateMinesweeperGrid.ts'
 import { useBoardQuery } from './useBoardQuery.ts'
 import { useQueryClient } from '@tanstack/react-query'
+import { useGameStore } from '../store/useGameStore.ts'
+import { isNotFound } from '../../utils/isNotFound.ts'
 
 export const useBoard = (options?: Options) => {
-  const [id, setId] = useState<string>('new')
+  // Start from the saved board so a reload resumes the game in progress.
+  const [id, setId] = useState<string>(() => useGameStore.getState().boardId)
+  const setBoardId = useGameStore((state) => state.setBoardId)
   const result = useBoardQuery(id, options)
   const queryClient = useQueryClient()
   const changeBoard = async (id: string) => {
@@ -20,6 +24,14 @@ export const useBoard = (options?: Options) => {
   if (result.isFetched && fetchedId && id !== fetchedId) {
     setId(fetchedId)
   }
+  // The saved board no longer exists (e.g. IndexedDB was cleared): start over.
+  if (id !== 'new' && isNotFound(result.error)) {
+    setId('new')
+  }
+
+  useEffect(() => {
+    if (id !== 'new') setBoardId(id)
+  }, [id, setBoardId])
 
   return { result, changeBoard }
 }

@@ -6,6 +6,7 @@ import { MineSweeper } from './MineSweeper'
 import { Board } from './Board'
 import { server } from '../../service/mocks/server'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useGameStore } from '../../common/store/useGameStore'
 import { type Board as BoardT } from '../../utils/generateMinesweeperGrid'
 
 const makeBoard = (id: string, overrides: Partial<BoardT> = {}): BoardT => ({
@@ -31,6 +32,7 @@ describe('Board', () => {
       }),
     )
     useFlagStore.setState({ color: true, marks: true })
+    useGameStore.setState(useGameStore.getInitialState())
   })
 
   it('shows the window title bar and menu bar', () => {

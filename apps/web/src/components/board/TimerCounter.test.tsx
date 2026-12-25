@@ -1,6 +1,7 @@
 import { act, render } from '@testing-library/react'
 import { TimerCounter } from './TimerCounter'
 import { segmentMap } from '../../common/consts'
+import { useGameStore } from '../../common/store/useGameStore'
 
 // Map each rendered <polygon id> back to its index in segmentMap's segment order.
 const idToIndex: Record<string, number> = {
@@ -34,6 +35,7 @@ const readDisplay = (container: HTMLElement): string =>
 beforeEach(() => {
   vi.useFakeTimers()
   vi.setSystemTime(new Date('2026-07-08T10:00:00Z'))
+  useGameStore.setState(useGameStore.getInitialState())
 })
 
 afterEach(() => vi.useRealTimers())
@@ -66,5 +68,34 @@ describe('TimerCounter', () => {
       <TimerCounter start="2026-07-08T10:00:00.000Z" end="2026-07-08T10:00:12.000Z" />,
     )
     expect(readDisplay(container)).toBe('012')
+  })
+
+  it('does not count the time the page was closed', () => {
+    const start = '2026-07-08T10:00:00.000Z'
+    const first = render(<TimerCounter start={start} />)
+    act(() => vi.advanceTimersByTime(5000))
+    first.unmount()
+
+    vi.setSystemTime(new Date('2026-07-09T10:00:00Z'))
+    const { container } = render(<TimerCounter start={start} />)
+    act(() => vi.advanceTimersByTime(2000))
+
+    expect(readDisplay(container)).toBe('007')
+  })
+
+  it('pauses across a return through the back/forward cache', () => {
+    const { container } = render(<TimerCounter start="2026-07-08T10:00:00.000Z" />)
+    act(() => vi.advanceTimersByTime(5000))
+    act(() => {
+      window.dispatchEvent(new Event('pagehide'))
+    })
+
+    vi.setSystemTime(new Date('2026-07-08T11:00:00Z'))
+    act(() => {
+      window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }))
+      vi.advanceTimersByTime(1000)
+    })
+
+    expect(readDisplay(container)).toBe('006')
   })
 })

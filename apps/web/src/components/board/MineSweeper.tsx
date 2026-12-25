@@ -4,6 +4,7 @@ import './minesweeper.css'
 import windowIcon from '../../assets/window-icon.svg'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useGameStore } from '../../common/store/useGameStore'
 import { Window } from '../../common/components/Window'
 import { WindowBar } from './WindowBar'
 import { CustomField } from './CustomField'
@@ -21,8 +22,9 @@ const presets: Record<string, Options> = {
 export const MineSweeper = () => {
   const queryClient = useQueryClient()
   const color = useFlagStore((state) => state.color)
-  const [options, setOptions] = useState<Options>(presets.Beginner)
-  const [difficulty, setDifficulty] = useState('Beginner')
+  const options = useGameStore((state) => state.options)
+  const difficulty = useGameStore((state) => state.difficulty)
+  const saveGame = useGameStore((state) => state.startGame)
   const [generation, setGeneration] = useState(0)
   const [customOpen, setCustomOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -33,12 +35,11 @@ export const MineSweeper = () => {
   // forces a refetch so the mock regenerates the field at the new dimensions.
   const startGame = useCallback(
     (label: string, newOptions: Options) => {
-      setOptions(newOptions)
-      setDifficulty(label)
+      saveGame(label, newOptions)
       queryClient.removeQueries({ queryKey: ['board', 'new'] })
       setGeneration((value) => value + 1)
     },
-    [queryClient],
+    [queryClient, saveGame],
   )
 
   // F2 starts a new game (Game/Help menu accelerators live in WindowBar).
