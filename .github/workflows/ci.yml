@@ -90,6 +90,9 @@ jobs:
       - name: Run Typecheck
         run: ${{ needs.prepare.outputs.runner }} run tsc
 
+      - name: Check release notes
+        run: ${{ needs.prepare.outputs.runner }} run check:release-notes
+
   # Web app unit tests with coverage.
   web:
     needs: [prepare, lint]
