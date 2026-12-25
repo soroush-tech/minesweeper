@@ -26,13 +26,13 @@ export const Taskbar = () => {
       {open && (
         <button className="taskButton" aria-pressed={focused} onClick={() => setActive(true)}>
           <img src={windowIcon} alt="" />
-          Minesweeper
+          <span className="taskbarLabel">Minesweeper</span>
         </button>
       )}
       <span className="tray">
         <img src={speakerIcon} alt="" />
         <img src={monitorIcon} alt="" />
-        <time>{time}</time>
+        <time className="taskbarLabel">{time}</time>
       </span>
     </footer>
   )

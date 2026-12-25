@@ -54,3 +54,9 @@
   margin-left: auto;
   border: 1px inset #f8fcf8;
 }
+
+/* The font's line box is uneven, so centre on the capitals themselves. */
+.taskbar .taskbarLabel {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
