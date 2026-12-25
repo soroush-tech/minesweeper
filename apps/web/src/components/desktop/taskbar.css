@@ -7,6 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
   height: 30px;
   padding: 3px 4px;
   border-top: 1px solid #f8fcf8;
@@ -49,5 +50,7 @@
 }
 
 .taskbar .tray {
+  /* Stays on the right when the task button is gone. */
+  margin-left: auto;
   border: 1px inset #f8fcf8;
 }

@@ -81,7 +81,7 @@ export const Window = ({
               <span className="windowButton disabled">
                 <img src={maximizeIcon} alt="maximize" />
               </span>
-              <span className="windowButton">
+              <span className="windowButton" onClick={onClose}>
                 <img src={closeIcon} alt="close" />
               </span>
             </>

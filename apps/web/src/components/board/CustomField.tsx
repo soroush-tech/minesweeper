@@ -3,6 +3,8 @@ import { type Options } from '../../utils/generateMinesweeperGrid'
 import { Window } from '../../common/components/Window'
 
 type CustomFieldProps = {
+  // The size the fields start with.
+  initial?: Options
   onSubmit: (options: Options) => void
   onClose: () => void
 }
@@ -16,10 +18,14 @@ const clamp = (value: string, min: number, max: number) =>
 
 // The classic "Custom Field" dialog. OK applies the entered dimensions as a new
 // board; Cancel and the title-bar close button dismiss it without changes.
-export const CustomField = ({ onSubmit, onClose }: CustomFieldProps) => {
-  const [height, setHeight] = useState('8')
-  const [width, setWidth] = useState('8')
-  const [mines, setMines] = useState('10')
+export const CustomField = ({
+  initial = { rows: 8, cells: 8, mines: 10 },
+  onSubmit,
+  onClose,
+}: CustomFieldProps) => {
+  const [height, setHeight] = useState(String(initial.rows))
+  const [width, setWidth] = useState(String(initial.cells))
+  const [mines, setMines] = useState(String(initial.mines))
 
   // Out-of-range values fall back to the limits: up to 30 rows and 24 columns,
   // and between 10 mines and one fewer than there are cells.

@@ -15,6 +15,10 @@ export const useConsentStore = create<ConsentStore>()(
       consent: null,
       setConsent: (consent) => set({ consent }),
     }),
-    { name: 'minesweeper-consent' },
+    {
+      name: 'minesweeper-consent',
+      // Only a Yes is remembered; otherwise the question returns on the next visit.
+      partialize: ({ consent }) => ({ consent: consent === 'granted' ? consent : null }),
+    },
   ),
 )

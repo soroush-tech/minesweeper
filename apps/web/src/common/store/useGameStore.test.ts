@@ -30,4 +30,11 @@ describe('useGameStore', () => {
 
     expect(getState().boardId).toBe('board-7')
   })
+
+  it('remembers the last custom size after another difficulty is picked', () => {
+    getState().startGame('Custom...', { rows: 12, cells: 20, mines: 30 })
+    getState().startGame('Intermediate', options)
+
+    expect(getState().custom).toEqual({ rows: 12, cells: 20, mines: 30 })
+  })
 })

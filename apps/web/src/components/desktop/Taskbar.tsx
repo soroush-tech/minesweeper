@@ -17,15 +17,18 @@ export const Taskbar = () => {
     return () => clearInterval(intervalId)
   }, [])
 
+  const open = useFocusStore((state) => state.open)
   const focused = useFocusStore(selectGameFocused)
   const setActive = useFocusStore((state) => state.setActive)
 
   return (
     <footer className="taskbar">
-      <button className="taskButton" aria-pressed={focused} onClick={() => setActive(true)}>
-        <img src={windowIcon} alt="" />
-        Minesweeper
-      </button>
+      {open && (
+        <button className="taskButton" aria-pressed={focused} onClick={() => setActive(true)}>
+          <img src={windowIcon} alt="" />
+          Minesweeper
+        </button>
+      )}
       <span className="tray">
         <img src={speakerIcon} alt="" />
         <img src={monitorIcon} alt="" />

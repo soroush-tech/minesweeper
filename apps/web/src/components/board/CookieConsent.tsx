@@ -4,7 +4,6 @@ import { Window } from '../../common/components/Window'
 import { type Consent, useConsentStore } from '../../common/store/useConsentStore'
 import { loadAnalytics } from '../../utils/loadAnalytics'
 import { disableAnalytics } from '../../utils/disableAnalytics'
-import { reloadPage } from '../../utils/reloadPage'
 
 type CookieConsentProps = {
   // True when reopened from the Help menu to change an earlier answer.
@@ -26,12 +25,8 @@ export const CookieConsent = ({ open, onClose }: CookieConsentProps) => {
   const answer = (next: Consent) => {
     setConsent(next)
     onClose()
-    if (next === 'denied') {
-      // Also clears cookies left from before the site asked.
-      disableAnalytics()
-      // Analytics already running can only be removed by reloading.
-      if (consent === 'granted') reloadPage()
-    }
+    // Stops analytics if it is running, and clears cookies from earlier visits.
+    if (next === 'denied') disableAnalytics()
   }
 
   return (

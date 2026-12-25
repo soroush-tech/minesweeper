@@ -7,6 +7,11 @@ interface GameStore {
   boardId: string
   difficulty: string
   options: Options
+  // The last board size entered in Custom Field.
+  custom: Options
+  // A won or lost board, which is not restored again.
+  finishedBoardId: string | null
+  markFinished: (boardId: string) => void
   // Time the running game spent with the page closed, and when the timer was last alive.
   pausedMs: number
   lastSeen: number | null
@@ -25,6 +30,9 @@ export const useGameStore = create<GameStore>()(
       boardId: 'new',
       difficulty: 'Beginner',
       options: { rows: 9, cells: 9, mines: 10 },
+      custom: { rows: 8, cells: 8, mines: 10 },
+      finishedBoardId: null,
+      markFinished: (finishedBoardId) => set({ finishedBoardId }),
       pausedMs: 0,
       lastSeen: null,
       resumeClock: () =>
@@ -39,7 +47,14 @@ export const useGameStore = create<GameStore>()(
           state.boardId === boardId ? state : { boardId, pausedMs: 0, lastSeen: null },
         ),
       startGame: (difficulty, options) =>
-        set({ difficulty, options, boardId: 'new', pausedMs: 0, lastSeen: null }),
+        set({
+          difficulty,
+          options,
+          boardId: 'new',
+          pausedMs: 0,
+          lastSeen: null,
+          ...(difficulty === 'Custom...' && { custom: options }),
+        }),
     }),
     { name: 'minesweeper-game' },
   ),

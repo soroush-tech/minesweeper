@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useFocusStore } from '../store/useFocusStore'
 
 // The game window and its taskbar button both count as "the game".
-const GAME_SELECTOR = '.minesweeper, .taskButton'
+const GAME_SELECTOR = '.minesweeper, .taskButton, .desktopIcon'
 
 // Follows where the player clicks and whether the page has focus.
 export const useTrackGameFocus = () => {

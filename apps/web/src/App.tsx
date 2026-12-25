@@ -1,6 +1,6 @@
 import './App.css'
 import { MineSweeper } from './components/board/MineSweeper'
-import { Taskbar } from './components/desktop'
+import { DesktopIcon, Taskbar } from './components/desktop'
 import { useTrackGameFocus } from './common/hooks/useTrackGameFocus'
 
 function App() {
@@ -8,6 +8,7 @@ function App() {
 
   return (
     <div>
+      <DesktopIcon />
       <MineSweeper />
       <Taskbar />
     </div>

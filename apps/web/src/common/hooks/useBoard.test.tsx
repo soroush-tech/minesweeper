@@ -73,4 +73,15 @@ describe('useBoard', () => {
     await waitFor(() => expect(result.current.result.data?.id).toBe('board-1'))
     await waitFor(() => expect(useGameStore.getState().boardId).toBe('board-1'))
   })
+
+  it('starts a fresh board on the next mount after a finished game', async () => {
+    server.use(http.get('/board/done', () => HttpResponse.json(makeBoard('done', { end: 'now' }))))
+    useGameStore.setState({ boardId: 'done' })
+    const first = renderHook(() => useBoard(options), { wrapper })
+    await waitFor(() => expect(useGameStore.getState().finishedBoardId).toBe('done'))
+    first.unmount()
+
+    const { result } = renderHook(() => useBoard(options), { wrapper })
+    await waitFor(() => expect(result.current.result.data?.id).toBe('board-1'))
+  })
 })

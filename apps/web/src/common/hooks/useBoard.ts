@@ -7,8 +7,13 @@ import { isNotFound } from '../../utils/isNotFound.ts'
 
 export const useBoard = (options?: Options) => {
   // Start from the saved board so a reload resumes the game in progress.
-  const [id, setId] = useState<string>(() => useGameStore.getState().boardId)
+  // A finished board is not restored: the next visit starts a fresh one.
+  const [id, setId] = useState<string>(() => {
+    const { boardId, finishedBoardId } = useGameStore.getState()
+    return boardId === finishedBoardId ? 'new' : boardId
+  })
   const setBoardId = useGameStore((state) => state.setBoardId)
+  const markFinished = useGameStore((state) => state.markFinished)
   const result = useBoardQuery(id, options)
   const queryClient = useQueryClient()
   const changeBoard = async (id: string) => {
@@ -32,6 +37,11 @@ export const useBoard = (options?: Options) => {
   useEffect(() => {
     if (id !== 'new') setBoardId(id)
   }, [id, setBoardId])
+
+  const isFinished = result.data?.end != null
+  useEffect(() => {
+    if (isFinished && id !== 'new') markFinished(id)
+  }, [isFinished, id, markFinished])
 
   return { result, changeBoard }
 }

@@ -1,9 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { CookieConsent } from './CookieConsent'
 import { useConsentStore } from '../../common/store/useConsentStore'
-import { reloadPage } from '../../utils/reloadPage'
-
-vi.mock('../../utils/reloadPage', () => ({ reloadPage: vi.fn() }))
 
 const analytics = () => document.getElementById('analytics')
 const answer = () => useConsentStore.getState().consent
@@ -11,7 +8,6 @@ const answer = () => useConsentStore.getState().consent
 beforeEach(() => {
   useConsentStore.setState({ consent: null })
   analytics()?.remove()
-  vi.clearAllMocks()
 })
 
 describe('CookieConsent', () => {
@@ -37,7 +33,8 @@ describe('CookieConsent', () => {
 
     expect(answer()).toBe('denied')
     expect(analytics()).toBeNull()
-    expect(reloadPage).not.toHaveBeenCalled()
+    // Not remembered, so the next visit asks again.
+    expect(localStorage.getItem('minesweeper-consent')).toContain('"consent":null')
   })
 
   it('cannot be closed without answering', () => {
@@ -56,12 +53,12 @@ describe('CookieConsent', () => {
     expect(document.cookie).not.toContain('_ga')
   })
 
-  it('reloads when consent is withdrawn', () => {
+  it('stops analytics when consent is withdrawn', () => {
     useConsentStore.setState({ consent: 'granted' })
     render(<CookieConsent open onClose={vi.fn()} />)
     fireEvent.click(screen.getByText('No'))
 
     expect(answer()).toBe('denied')
-    expect(reloadPage).toHaveBeenCalledOnce()
+    expect(window).toHaveProperty('ga-disable-G-FGZKK2H1Q4', true)
   })
 })
