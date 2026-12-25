@@ -11,6 +11,8 @@ type WindowProps = {
   // 'dialog' shows a single close button wired to `onClose`.
   variant?: 'app' | 'dialog'
   onClose?: () => void
+  // Greys out a dialog's close button, like maximize on the app window.
+  closeDisabled?: boolean
   className?: string
   children: ReactNode
 }
@@ -25,6 +27,7 @@ export const Window = ({
   icon,
   variant = 'app',
   onClose,
+  closeDisabled,
   className,
   children,
 }: WindowProps) => {
@@ -83,7 +86,11 @@ export const Window = ({
               </span>
             </>
           ) : (
-            <span className="windowButton" onClick={onClose}>
+            <span
+              className={closeDisabled ? 'windowButton disabled' : 'windowButton'}
+              aria-disabled={closeDisabled}
+              onClick={closeDisabled ? undefined : onClose}
+            >
               <img src={closeIcon} alt="close" />
             </span>
           )}

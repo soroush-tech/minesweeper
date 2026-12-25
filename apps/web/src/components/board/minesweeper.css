@@ -434,11 +434,12 @@
   }
 }
 
-/* The cookie question: a centred message box with Yes and No. */
+/* The cookie question: a message box above the taskbar, bottom left. */
 .minesweeper .window.dialog.cookieDialog {
   position: fixed;
-  top: 30vh;
-  left: max(8px, calc(50vw - 215px));
+  top: auto;
+  bottom: 38px;
+  left: 8px;
   z-index: 12;
   width: min(430px, calc(100vw - 16px));
 }
@@ -460,4 +461,12 @@
   justify-content: center;
   gap: 12px;
   padding-bottom: 8px;
+}
+
+/* Grey title bars while the game is blurred, in both themes. */
+.minesweeper.blurred {
+  --title-a: #808078;
+  --title-b: #989c98;
+  --title-c: #b8bcb8;
+  --title-text: #d0ccc0;
 }

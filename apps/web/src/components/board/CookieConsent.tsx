@@ -39,8 +39,8 @@ export const CookieConsent = ({ open, onClose }: CookieConsentProps) => {
       title="Cookies"
       variant="dialog"
       className="cookieDialog"
-      // Closing without ever answering counts as No.
-      onClose={consent === null ? () => answer('denied') : onClose}
+      // The player has to answer Yes or No.
+      closeDisabled
     >
       <div className="cookieBody">
         <img src={cookieIcon} alt="" />

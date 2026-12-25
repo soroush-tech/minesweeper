@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './taskbar.css'
+import { selectGameFocused, useFocusStore } from '../../common/store/useFocusStore'
 import windowIcon from '../../assets/window-icon.svg'
 import speakerIcon from '../../assets/tray-speaker.svg'
 import monitorIcon from '../../assets/tray-monitor.svg'
@@ -8,7 +9,7 @@ import monitorIcon from '../../assets/tray-monitor.svg'
 const formatTime = (date: Date) =>
   date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 
-// The classic Windows taskbar. The task button and tray icons are decorative.
+// The classic Windows taskbar. The task button focuses the game; tray icons are decorative.
 export const Taskbar = () => {
   const [time, setTime] = useState(() => formatTime(new Date()))
   useEffect(() => {
@@ -16,12 +17,15 @@ export const Taskbar = () => {
     return () => clearInterval(intervalId)
   }, [])
 
+  const focused = useFocusStore(selectGameFocused)
+  const setActive = useFocusStore((state) => state.setActive)
+
   return (
     <footer className="taskbar">
-      <span className="taskButton">
+      <button className="taskButton" aria-pressed={focused} onClick={() => setActive(true)}>
         <img src={windowIcon} alt="" />
         Minesweeper
-      </span>
+      </button>
       <span className="tray">
         <img src={speakerIcon} alt="" />
         <img src={monitorIcon} alt="" />

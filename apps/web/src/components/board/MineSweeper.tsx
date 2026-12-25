@@ -5,6 +5,7 @@ import windowIcon from '../../assets/window-icon.svg'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
 import { useGameStore } from '../../common/store/useGameStore'
+import { selectGameFocused, useFocusStore } from '../../common/store/useFocusStore'
 import { Window } from '../../common/components/Window'
 import { WindowBar } from './WindowBar'
 import { CustomField } from './CustomField'
@@ -23,6 +24,7 @@ const presets: Record<string, Options> = {
 export const MineSweeper = () => {
   const queryClient = useQueryClient()
   const color = useFlagStore((state) => state.color)
+  const focused = useFocusStore(selectGameFocused)
   const options = useGameStore((state) => state.options)
   const difficulty = useGameStore((state) => state.difficulty)
   const saveGame = useGameStore((state) => state.startGame)
@@ -90,7 +92,7 @@ export const MineSweeper = () => {
   }
 
   return (
-    <div className={`minesweeper${color ? '' : ' grayscale'}`}>
+    <div className={`minesweeper${color ? '' : ' grayscale'}${focused ? '' : ' blurred'}`}>
       <Window title="Minesweeper" icon={windowIcon}>
         <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
         <Board key={generation} options={options} />

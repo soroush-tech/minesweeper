@@ -31,13 +31,21 @@ describe('CookieConsent', () => {
     expect(screen.queryByText('Cookies')).not.toBeInTheDocument()
   })
 
-  it.each(['No', 'close'])('keeps analytics off after %s', (control) => {
+  it('keeps analytics off after No', () => {
     render(<CookieConsent open={false} onClose={vi.fn()} />)
-    fireEvent.click(control === 'No' ? screen.getByText('No') : screen.getByAltText('close'))
+    fireEvent.click(screen.getByText('No'))
 
     expect(answer()).toBe('denied')
     expect(analytics()).toBeNull()
     expect(reloadPage).not.toHaveBeenCalled()
+  })
+
+  it('cannot be closed without answering', () => {
+    render(<CookieConsent open={false} onClose={vi.fn()} />)
+    fireEvent.click(screen.getByAltText('close'))
+
+    expect(answer()).toBeNull()
+    expect(screen.getByText('Cookies')).toBeInTheDocument()
   })
 
   it('deletes cookies from earlier visits after No', () => {
@@ -55,15 +63,5 @@ describe('CookieConsent', () => {
 
     expect(answer()).toBe('denied')
     expect(reloadPage).toHaveBeenCalledOnce()
-  })
-
-  it('keeps the earlier answer when a reopened dialog is closed', () => {
-    useConsentStore.setState({ consent: 'granted' })
-    const onClose = vi.fn()
-    render(<CookieConsent open onClose={onClose} />)
-    fireEvent.click(screen.getByAltText('close'))
-
-    expect(answer()).toBe('granted')
-    expect(onClose).toHaveBeenCalledOnce()
   })
 })
