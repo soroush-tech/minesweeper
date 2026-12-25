@@ -1,7 +1,10 @@
 import { defineConfig } from 'vitest/config'
 import path from 'path'
+import { version } from './package.json'
 
 export default defineConfig({
+  // Read at build time, shown in the About window.
+  define: { __APP_VERSION__: JSON.stringify(version) },
   test: {
     globals: true,
     environment: 'jsdom',
