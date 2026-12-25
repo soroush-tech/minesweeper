@@ -108,7 +108,7 @@ describe('WindowBar', () => {
     const labels = screen
       .getAllByRole('menuitem')
       .map((item) => item.querySelector('.menuLabel')?.textContent)
-    expect(labels).toEqual(['Help Topics', 'About Minesweeper'])
+    expect(labels).toEqual(['Help Topics', 'Cookie Settings', 'About Minesweeper'])
     expect(onSelect).not.toHaveBeenCalled()
   })
 

@@ -27,6 +27,7 @@ const gameMenuEntries: MenuEntry[] = [
 
 const helpMenuEntries: MenuEntry[] = [
   { label: 'Help Topics' },
+  { label: 'Cookie Settings' },
   null,
   { label: 'About Minesweeper' },
 ]

@@ -11,6 +11,7 @@ type WindowProps = {
   // 'dialog' shows a single close button wired to `onClose`.
   variant?: 'app' | 'dialog'
   onClose?: () => void
+  className?: string
   children: ReactNode
 }
 
@@ -19,7 +20,14 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 // Reusable classic Windows window chrome: the raised frame plus a title bar
 // with an optional icon, the title, and the top-right buttons. Drag the title
 // bar to move the window; it stays within the viewport.
-export const Window = ({ title, icon, variant = 'app', onClose, children }: WindowProps) => {
+export const Window = ({
+  title,
+  icon,
+  variant = 'app',
+  onClose,
+  className,
+  children,
+}: WindowProps) => {
   const windowRef = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
 
@@ -55,7 +63,7 @@ export const Window = ({ title, icon, variant = 'app', onClose, children }: Wind
   return (
     <div
       ref={windowRef}
-      className={`window${variant === 'dialog' ? ' dialog' : ''}`}
+      className={['window', variant === 'dialog' && 'dialog', className].filter(Boolean).join(' ')}
       style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
     >
       <div className="titleBar" onMouseDown={handleTitleBarMouseDown}>

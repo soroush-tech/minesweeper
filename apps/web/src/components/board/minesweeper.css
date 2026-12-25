@@ -334,11 +334,6 @@
   color: var(--text);
 }
 
-.helpBody ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
 .helpButtons {
   justify-content: flex-end;
 }
@@ -351,4 +346,118 @@
   font-size: 16px;
   font-weight: normal;
   cursor: default;
+}
+
+/* The two-pane Help viewer: larger than the other dialogs, and centred. */
+.minesweeper .window.dialog.helpWindow {
+  position: fixed;
+  top: 10vh;
+  left: max(8px, calc(50vw - 300px));
+  z-index: 11;
+  width: min(600px, calc(100vw - 16px));
+  height: min(420px, 75vh);
+}
+
+.helpViewer {
+  flex: 1;
+  gap: 4px;
+  min-height: 0;
+  padding: 4px 0 0;
+  color: #000;
+  text-align: left;
+}
+
+.helpContents,
+.helpContent {
+  margin: 0;
+  overflow-y: auto;
+  border: 2px inset var(--bevel);
+  background-color: #fff;
+}
+
+.helpContents {
+  flex: 0 0 180px;
+  padding: 4px;
+  list-style: none;
+}
+
+.helpContent {
+  display: block;
+  flex: 1;
+  padding: 8px 12px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.helpContent h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.helpContent ul {
+  padding-left: 18px;
+}
+
+.helpTopic {
+  display: flex;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.helpIcon {
+  width: 14px;
+  border: 1px solid #000;
+  background-color: #fff;
+  color: #0000c0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.helpTopic[aria-current='true'] .helpTopicTitle {
+  background-color: var(--menu-hl-bg);
+  color: var(--menu-hl-text);
+}
+
+@media (max-width: 480px) {
+  .helpViewer {
+    flex-direction: column;
+  }
+
+  .helpContents {
+    flex: 0 0 auto;
+  }
+}
+
+/* The cookie question: a centred message box with Yes and No. */
+.minesweeper .window.dialog.cookieDialog {
+  position: fixed;
+  top: 30vh;
+  left: max(8px, calc(50vw - 215px));
+  z-index: 12;
+  width: min(430px, calc(100vw - 16px));
+}
+
+.cookieBody {
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  color: var(--text);
+  text-align: left;
+}
+
+.cookieBody img {
+  width: 32px;
+  height: 32px;
+}
+
+.cookieButtons {
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 8px;
 }

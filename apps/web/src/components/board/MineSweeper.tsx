@@ -10,6 +10,7 @@ import { WindowBar } from './WindowBar'
 import { CustomField } from './CustomField'
 import { HelpWindow } from './HelpWindow'
 import { AboutWindow } from './AboutWindow'
+import { CookieConsent } from './CookieConsent'
 import { Board } from './Board'
 
 // Classic difficulty presets: `rows` is the board height, `cells` the width.
@@ -29,6 +30,7 @@ export const MineSweeper = () => {
   const [customOpen, setCustomOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [cookiesOpen, setCookiesOpen] = useState(false)
 
   // Start a fresh board of the given size. Remounting Board (via the changed
   // key) resets its query id to 'new', and dropping the cached 'new' board
@@ -71,6 +73,10 @@ export const MineSweeper = () => {
       setHelpOpen(true)
       return
     }
+    if (label === 'Cookie Settings') {
+      setCookiesOpen(true)
+      return
+    }
     if (label === 'About Minesweeper') {
       setAboutOpen(true)
       return
@@ -92,6 +98,7 @@ export const MineSweeper = () => {
       {customOpen && <CustomField onSubmit={applyCustom} onClose={() => setCustomOpen(false)} />}
       {helpOpen && <HelpWindow onClose={() => setHelpOpen(false)} />}
       {aboutOpen && <AboutWindow onClose={() => setAboutOpen(false)} />}
+      <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />
     </div>
   )
 }
