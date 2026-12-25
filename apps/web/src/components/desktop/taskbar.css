@@ -1,0 +1,41 @@
+.taskbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 3px 4px;
+  border-top: 1px solid #f8fcf8;
+  background-color: #d0ccc0;
+  color: #000;
+  font-size: 14px;
+  -webkit-font-smoothing: none;
+  user-select: none;
+}
+
+.taskbar img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar .taskButton,
+.taskbar .tray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 8px;
+}
+
+.taskbar .taskButton {
+  width: 160px;
+  border: 2px outset #f8fcf8;
+}
+
+.taskbar .tray {
+  border: 1px inset #f8fcf8;
+}
