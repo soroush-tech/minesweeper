@@ -40,6 +40,9 @@ importers:
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
+      web-vitals:
+        specifier: ^6.2.3
+        version: 6.2.3
       zustand:
         specifier: ^5.1.1
         version: 5.1.1(@types/react@19.3.4)(react@19.3.1)
@@ -3460,6 +3463,12 @@ packages:
       }
     engines: { node: '>=18' }
 
+  web-vitals@6.2.3:
+    resolution:
+      {
+        integrity: sha512-Dmy+vdO1UPMqXiAtZSNayhl4f794Bxfd94W4HIj2HlYtczEQfEOon969memlcpcHrTuOKLa5baFjX7WbgmOq+A==,
+      }
+
   webidl-conversions@8.0.1:
     resolution:
       {
@@ -5470,6 +5479,8 @@ snapshots:
   w3c-xmlserializer@5.0.0:
     dependencies:
       xml-name-validator: 5.0.0
+
+  web-vitals@6.2.3: {}
 
   webidl-conversions@8.0.1: {}
 

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Window } from '../../common/components/Window'
 import { helpTopics } from './helpTopics'
+import { trackEvent } from '../../utils/trackEvent'
 
 type HelpWindowProps = {
   onClose: () => void
@@ -10,6 +11,10 @@ type HelpWindowProps = {
 // right. Opened from the "Help" menu.
 export const HelpWindow = ({ onClose }: HelpWindowProps) => {
   const [selected, setSelected] = useState(helpTopics[0])
+
+  useEffect(() => {
+    trackEvent('help_opened', { topic: selected.title })
+  }, [selected])
 
   return (
     <Window title="Help" variant="dialog" className="helpWindow" onClose={onClose}>

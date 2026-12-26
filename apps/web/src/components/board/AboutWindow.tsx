@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { Window } from '../../common/components/Window'
+import { trackEvent } from '../../utils/trackEvent'
 
 type AboutWindowProps = {
   onClose: () => void
@@ -6,6 +8,10 @@ type AboutWindowProps = {
 
 // The "About Minesweeper" dialog, opened from the Help menu.
 export const AboutWindow = ({ onClose }: AboutWindowProps) => {
+  useEffect(() => {
+    trackEvent('help_opened', { topic: 'About' })
+  }, [])
+
   return (
     <Window title="About Minesweeper" variant="dialog" onClose={onClose}>
       <div className="helpBody">
