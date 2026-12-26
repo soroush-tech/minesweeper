@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useHydrated } from 'vike-react/useHydrated'
 import './minesweeper.css'
 import windowIcon from '../../assets/window-icon.svg'
 import { type Options } from '../../utils/generateMinesweeperGrid'
@@ -23,6 +24,8 @@ const presets: Record<string, Options> = {
 
 export const MineSweeper = () => {
   const queryClient = useQueryClient()
+  // Saved games and answers exist only in the browser, so the pre-built page leaves them out.
+  const hydrated = useHydrated()
   const color = useFlagStore((state) => state.color)
   const focused = useFocusStore(selectGameFocused)
   const open = useFocusStore((state) => state.open)
@@ -108,7 +111,7 @@ export const MineSweeper = () => {
       {open && (
         <Window title="Minesweeper" icon={windowIcon} onClose={handleClose}>
           <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
-          <Board key={generation} options={options} />
+          {hydrated && <Board key={generation} options={options} />}
         </Window>
       )}
       {customOpen && (
@@ -116,7 +119,7 @@ export const MineSweeper = () => {
       )}
       {helpOpen && <HelpWindow onClose={() => setHelpOpen(false)} />}
       {aboutOpen && <AboutWindow onClose={() => setAboutOpen(false)} />}
-      <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />
+      {hydrated && <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />}
     </div>
   )
 }

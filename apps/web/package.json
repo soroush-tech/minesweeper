@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "tsc": "tsc",
     "predeploy": "pnpm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "gh-pages -d build/client",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:watch": "vitest",
@@ -25,6 +25,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "uuid": "^14.0.3",
+    "vike": "^0.4.268",
+    "vike-react": "^0.6.31",
     "web-vitals": "^6.2.3",
     "zustand": "^5.1.1"
   },
