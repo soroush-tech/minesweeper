@@ -13,6 +13,8 @@ type WindowProps = {
   onClose?: () => void
   // Greys out a dialog's close button, like maximize on the app window.
   closeDisabled?: boolean
+  // Makes the title the page's heading.
+  heading?: boolean
   className?: string
   children: ReactNode
 }
@@ -28,9 +30,11 @@ export const Window = ({
   variant = 'app',
   onClose,
   closeDisabled,
+  heading,
   className,
   children,
 }: WindowProps) => {
+  const Title = heading ? 'h1' : 'span'
   const windowRef = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
 
@@ -71,7 +75,7 @@ export const Window = ({
     >
       <div className="titleBar" onMouseDown={handleTitleBarMouseDown}>
         {icon && <img className="icon" src={icon} alt="" />}
-        <span className="title">{title}</span>
+        <Title className="title">{title}</Title>
         <span className="windowButtons">
           {variant === 'app' ? (
             <>

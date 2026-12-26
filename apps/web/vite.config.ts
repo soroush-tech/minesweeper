@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import vike from 'vike/plugin'
 import { codecovVitePlugin } from '@codecov/vite-plugin'
 import { version } from './package.json'
+import { sitemap } from './plugins/sitemap'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
   plugins: [
     react(),
     vike(),
+    sitemap(),
     // Codecov bundle analysis — inert unless CODECOV_TOKEN is set (CI only).
     codecovVitePlugin({
       enableBundleAnalysis: process.env.CODECOV_TOKEN !== undefined,

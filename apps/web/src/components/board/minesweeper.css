@@ -389,9 +389,10 @@
   user-select: text;
 }
 
-.helpContent h2 {
+.helpContent h1 {
   margin: 0 0 8px;
   font-size: 18px;
+  line-height: inherit;
 }
 
 .helpContent ul {
@@ -408,6 +409,12 @@
   font-size: 16px;
   font-weight: normal;
   line-height: 1.2;
+  color: inherit;
+  cursor: pointer;
+}
+
+.helpTopic:hover {
+  color: inherit;
 }
 
 .helpIcon {

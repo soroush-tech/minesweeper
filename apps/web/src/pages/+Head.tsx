@@ -1,12 +1,14 @@
-const url = 'https://minesweeper.is/'
-const title = 'Minesweeper Online - Play Classic'
-const description =
-  'Play Minesweeper online for free. The classic Windows puzzle game with a retro look: ' +
-  'Beginner, Intermediate, Expert or a custom size.'
-const image = `${url}minesweeper.png`
+import { usePageContext } from 'vike-react/usePageContext'
+import { type PageData, SITE_URL } from '../utils/getPageData'
 
-// Head tags beyond the title and description, which come from +config.
+const image = `${SITE_URL}/minesweeper.png`
+
+// Head tags beyond the title and description, which have their own files.
 export function Head() {
+  const data = usePageContext().data as PageData | undefined
+  if (!data) return <meta name="robots" content="noindex" />
+  const { url, title, description, page } = data
+
   return (
     <>
       <link rel="canonical" href={url} />
@@ -21,6 +23,25 @@ export function Head() {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+
+      {!page && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'VideoGame',
+              name: 'Minesweeper',
+              url,
+              description,
+              image,
+              genre: 'Puzzle',
+              gamePlatform: 'Web browser',
+              offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+            }),
+          }}
+        />
+      )}
     </>
   )
 }

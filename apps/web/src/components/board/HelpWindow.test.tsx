@@ -11,11 +11,11 @@ describe('HelpWindow', () => {
   it('switches between the terms and the privacy policy', () => {
     render(<HelpWindow onClose={vi.fn()} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Terms of Use' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Terms of Use' }))
     expect(screen.getByRole('heading', { name: 'Terms of Use' })).toBeInTheDocument()
     expect(screen.queryByText(/Left-click a cell/)).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Privacy Policy' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Privacy Policy' }))
     expect(screen.getByText(/Google Analytics/)).toBeInTheDocument()
   })
 

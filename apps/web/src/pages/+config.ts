@@ -6,10 +6,10 @@ export default {
   extends: [vikeReact],
   // Every page is written to HTML at build time, for GitHub Pages.
   prerender: true,
-  title: 'Minesweeper Online - Play Classic',
-  description:
-    'Play Minesweeper online for free. The classic Windows puzzle game with a retro look: ' +
-    'Beginner, Intermediate, Expert or a custom size.',
   favicon: '/minesweeper.png',
   lang: 'en',
+  meta: {
+    // Run data() in the browser too, rather than fetching its result.
+    data: { env: { server: true, client: true } },
+  },
 } satisfies Config

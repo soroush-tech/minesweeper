@@ -7,8 +7,27 @@ import { useConsentStore } from '../common/store/useConsentStore'
 import { useFlagStore } from '../common/store/useFlagStore'
 import App from '../App'
 import { server } from '../service/mocks/server'
+import { RouteContext, type Route } from '../common/hooks/useRoute'
 
 describe('pre-built page', () => {
+  it('contains the heading and text of a help page', () => {
+    const route: Route = {
+      locale: 'en-us',
+      page: 'privacy-policy',
+      navigate: vi.fn(),
+      followLink: vi.fn(),
+    }
+
+    const html = renderToString(
+      <RouteContext value={route}>{renderWithProvider(App)}</RouteContext>,
+    )
+
+    expect(html.match(/<h1/g)).toHaveLength(1)
+    expect(html).toContain('<h1>Privacy Policy</h1>')
+    expect(html).toContain('saved only in your browser')
+    expect(html).toContain('href="/en-us/how-to-play/"')
+  })
+
   it('hydrates without a mismatch for a visitor with saved settings', async () => {
     // jsdom has no IndexedDB.
     server.use(

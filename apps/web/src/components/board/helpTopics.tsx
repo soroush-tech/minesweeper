@@ -1,12 +1,15 @@
 import { type ReactNode } from 'react'
+import { type HelpPage } from '../../utils/getRoutePath'
 
 export interface HelpTopic {
+  page: HelpPage
   title: string
   body: ReactNode
 }
 
 export const helpTopics: HelpTopic[] = [
   {
+    page: 'how-to-play',
     title: 'How to play',
     body: (
       <>
@@ -21,6 +24,7 @@ export const helpTopics: HelpTopic[] = [
     ),
   },
   {
+    page: 'terms-and-conditions',
     title: 'Terms of Use',
     body: (
       <>
@@ -44,6 +48,7 @@ export const helpTopics: HelpTopic[] = [
     ),
   },
   {
+    page: 'privacy-policy',
     title: 'Privacy Policy',
     body: (
       <>
