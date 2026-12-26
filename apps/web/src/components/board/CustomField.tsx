@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { Window } from '../../common/components/Window'
 
@@ -23,6 +24,7 @@ export const CustomField = ({
   onSubmit,
   onClose,
 }: CustomFieldProps) => {
+  const { t } = useTranslation()
   const [height, setHeight] = useState(String(initial.rows))
   const [width, setWidth] = useState(String(initial.cells))
   const [mines, setMines] = useState(String(initial.mines))
@@ -36,11 +38,11 @@ export const CustomField = ({
   }
 
   return (
-    <Window title="Custom Field" variant="dialog" onClose={onClose}>
+    <Window title={t('custom.title')} variant="dialog" onClose={onClose}>
       <div className="customFieldBody">
         <div className="customFieldFields">
           <label className="customFieldRow">
-            <span>Height:</span>
+            <span>{t('custom.height')}</span>
             <input
               type="number"
               min="1"
@@ -49,20 +51,20 @@ export const CustomField = ({
             />
           </label>
           <label className="customFieldRow">
-            <span>Width:</span>
+            <span>{t('custom.width')}</span>
             <input type="number" min="1" value={width} onChange={(e) => setWidth(e.target.value)} />
           </label>
           <label className="customFieldRow">
-            <span>Mines:</span>
+            <span>{t('custom.mines')}</span>
             <input type="number" min="1" value={mines} onChange={(e) => setMines(e.target.value)} />
           </label>
         </div>
         <div className="customFieldButtons">
           <button className="windowButton dialogButton" onClick={handleOk}>
-            OK
+            {t('buttons.ok')}
           </button>
           <button className="windowButton dialogButton" onClick={onClose}>
-            Cancel
+            {t('buttons.cancel')}
           </button>
         </div>
       </div>

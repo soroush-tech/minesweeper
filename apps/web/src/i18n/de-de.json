@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minesweeper Online - Klassisch spielen",
+      "description": "Minesweeper kostenlos online spielen. Das klassische Windows-Puzzlespiel im Retro-Look: Anfänger, Fortgeschritten, Profi oder eigene Größe."
+    },
+    "how-to-play": {
+      "title": "Minesweeper Anleitung - Regeln und Steuerung",
+      "description": "So spielt man Minesweeper: Felder aufdecken, Minen markieren, Zahlen lesen und ein neues Spiel starten."
+    },
+    "terms-and-conditions": {
+      "title": "Nutzungsbedingungen - Minesweeper Online",
+      "description": "Die Bedingungen für das Spielen von Minesweeper auf minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Datenschutzerklärung - Minesweeper Online",
+      "description": "Was minesweeper.is speichert und erfasst und wie Sie Ihre Wahl ändern."
+    }
+  },
+  "menu": {
+    "game": "Spiel",
+    "help": "Hilfe",
+    "new": "Neu",
+    "beginner": "Anfänger",
+    "intermediate": "Fortgeschritten",
+    "expert": "Profi",
+    "custom": "Benutzerdefiniert...",
+    "marks": "Merker (?)",
+    "color": "Farbe",
+    "bestTimes": "Bestzeiten...",
+    "exit": "Beenden",
+    "helpTopics": "Hilfethemen",
+    "cookieSettings": "Cookie-Einstellungen",
+    "about": "Info über Minesweeper"
+  },
+  "custom": {
+    "title": "Benutzerdefiniertes Feld",
+    "height": "Höhe:",
+    "width": "Breite:",
+    "mines": "Minen:"
+  },
+  "buttons": { "ok": "OK", "cancel": "Abbrechen", "yes": "Ja", "no": "Nein" },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Wir verwenden Cookies von Google Analytics, um zu sehen, wie das Spiel genutzt wird. Möchten Sie diese zulassen?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "Eine originalgetreue Neuauflage des klassischen Windows-Spiels.",
+    "built": "Erstellt mit React & TypeScript — spielen auf minesweeper.is",
+    "source": "Quellcode auf GitHub"
+  },
+  "help": {
+    "title": "Hilfe",
+    "howToPlay": "Spielanleitung",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "englishOnly": "Dieser Text ist nur auf Englisch verfügbar."
+  },
+  "howToPlay": {
+    "intro": "Decken Sie alle Felder auf, unter denen keine Mine liegt.",
+    "steps": [
+      "Mit der linken Maustaste ein Feld aufdecken.",
+      "Mit der rechten Maustaste eine Mine markieren — noch einmal für ein ?, wenn Merker aktiviert ist.",
+      "Eine Zahl zeigt, wie viele Minen an dieses Feld grenzen.",
+      "Auf das Gesicht klicken (oder F2 drücken), um ein neues Spiel zu starten."
+    ]
+  }
+}

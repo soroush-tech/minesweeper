@@ -25,5 +25,14 @@ describe('routes', () => {
   it('gives each page its own title and canonical address', () => {
     expect(getPageData('en-us', null).url).toBe('https://minesweeper.is/')
     expect(getPageData('en-us', 'how-to-play').title).toMatch(/^How to Play/)
+    expect(getPageData('de-de', 'how-to-play').url).toBe(
+      'https://minesweeper.is/de-de/how-to-play/',
+    )
+  })
+
+  it('points an untranslated page to the English one', () => {
+    const data = getPageData('de-de', 'privacy-policy')
+    expect(data.url).toBe('https://minesweeper.is/en-us/privacy-policy/')
+    expect(data.alternates).toEqual([])
   })
 })

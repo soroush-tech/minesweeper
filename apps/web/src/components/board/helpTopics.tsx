@@ -1,31 +1,30 @@
 import { type ReactNode } from 'react'
 import { type HelpPage } from '../../utils/getRoutePath'
+import { HowToPlay } from './HowToPlay'
 
 export interface HelpTopic {
   page: HelpPage
-  title: string
+  // Names the topic in Analytics, whatever the language.
+  name: string
+  titleKey: string
+  // False where the text is English in every language.
+  translated: boolean
   body: ReactNode
 }
 
 export const helpTopics: HelpTopic[] = [
   {
     page: 'how-to-play',
-    title: 'How to play',
-    body: (
-      <>
-        <p>Clear every cell that isn&apos;t a mine.</p>
-        <ul>
-          <li>Left-click a cell to reveal it.</li>
-          <li>Right-click to flag a mine — again for a ? when Marks is on.</li>
-          <li>A number is how many mines touch that cell.</li>
-          <li>Click the face (or press F2) to start a new game.</li>
-        </ul>
-      </>
-    ),
+    name: 'How to play',
+    titleKey: 'help.howToPlay',
+    translated: true,
+    body: <HowToPlay />,
   },
   {
     page: 'terms-and-conditions',
-    title: 'Terms of Use',
+    name: 'Terms of Use',
+    titleKey: 'help.terms',
+    translated: false,
     body: (
       <>
         <p>Last updated: December 25, 2026</p>
@@ -49,7 +48,9 @@ export const helpTopics: HelpTopic[] = [
   },
   {
     page: 'privacy-policy',
-    title: 'Privacy Policy',
+    name: 'Privacy Policy',
+    titleKey: 'help.privacy',
+    translated: false,
     body: (
       <>
         <p>Last updated: December 26, 2026</p>

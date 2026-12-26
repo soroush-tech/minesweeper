@@ -7,11 +7,17 @@ const image = `${SITE_URL}/minesweeper.png`
 export function Head() {
   const data = usePageContext().data as PageData | undefined
   if (!data) return <meta name="robots" content="noindex" />
-  const { url, title, description, page } = data
+  const { url, title, description, page, alternates } = data
 
   return (
     <>
       <link rel="canonical" href={url} />
+      {alternates.map((other) => (
+        <link key={other.locale} rel="alternate" hrefLang={other.locale} href={other.url} />
+      ))}
+      {alternates.length > 0 && (
+        <link rel="alternate" hrefLang="x-default" href={alternates[0].url} />
+      )}
       <meta name="theme-color" content="#008080" />
 
       <meta property="og:type" content="website" />

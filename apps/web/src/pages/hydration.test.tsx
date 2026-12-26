@@ -6,6 +6,8 @@ import { renderWithProvider } from '../renderWithProvider'
 import { useConsentStore } from '../common/store/useConsentStore'
 import { useFlagStore } from '../common/store/useFlagStore'
 import App from '../App'
+import { I18nextProvider } from 'react-i18next'
+import { getI18n } from '../i18n'
 import { server } from '../service/mocks/server'
 import { RouteContext, type Route } from '../common/hooks/useRoute'
 
@@ -26,6 +28,25 @@ describe('pre-built page', () => {
     expect(html).toContain('<h1>Privacy Policy</h1>')
     expect(html).toContain('saved only in your browser')
     expect(html).toContain('href="/en-us/how-to-play/"')
+  })
+
+  it('is written in the language of its address', () => {
+    const route: Route = {
+      locale: 'de-de',
+      page: 'how-to-play',
+      navigate: vi.fn(),
+      followLink: vi.fn(),
+    }
+
+    const html = renderToString(
+      <RouteContext value={route}>
+        <I18nextProvider i18n={getI18n('de-de')}>{renderWithProvider(App)}</I18nextProvider>
+      </RouteContext>,
+    )
+
+    expect(html).toContain('<h1>Spielanleitung</h1>')
+    expect(html).toContain('Spiel')
+    expect(html).toContain('href="/de-de/privacy-policy/"')
   })
 
   it('hydrates without a mismatch for a visitor with saved settings', async () => {

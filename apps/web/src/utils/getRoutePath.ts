@@ -1,4 +1,4 @@
-export const LOCALES = ['en-us'] as const
+export const LOCALES = ['en-us', 'de-de'] as const
 export const HELP_PAGES = ['how-to-play', 'terms-and-conditions', 'privacy-policy'] as const
 
 export type Locale = (typeof LOCALES)[number]

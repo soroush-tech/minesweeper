@@ -28,6 +28,9 @@ importers:
       axios:
         specifier: ^1.23.0
         version: 1.23.0
+      i18next:
+        specifier: ^27.2.17
+        version: 27.2.17(typescript@6.0.3)
       query-string:
         specifier: ^9.5.1
         version: 9.5.1
@@ -37,15 +40,18 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      react-i18next:
+        specifier: ^18.0.5
+        version: 18.0.5(@types/react@19.3.4)(i18next@27.2.17(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
       vike:
-        specifier: ^0.4.268
-        version: 0.4.268(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))
+        specifier: ^0.5.1
+        version: 0.5.1(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))
       vike-react:
-        specifier: ^0.6.31
-        version: 0.6.31(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vike@0.4.268(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)))
+        specifier: ^0.6.35
+        version: 0.6.35(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vike@0.5.1(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)))
       web-vitals:
         specifier: ^6.2.3
         version: 6.2.3
@@ -2388,6 +2394,12 @@ packages:
         integrity: sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==,
       }
 
+  html-parse-stringify@4.0.1:
+    resolution:
+      {
+        integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==,
+      }
+
   https-proxy-agent@5.0.1:
     resolution:
       {
@@ -2402,6 +2414,18 @@ packages:
       }
     engines: { node: '>=18' }
     hasBin: true
+
+  i18next@27.2.17:
+    resolution:
+      {
+        integrity: sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==,
+      }
+    engines: { node: '>=22' }
+    peerDependencies:
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   ignore@5.3.2:
     resolution:
@@ -3085,6 +3109,23 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
+  react-i18next@18.0.5:
+    resolution:
+      {
+        integrity: sha512-XS4NF9IjE5BbQuRrK5kmcr+p3INDvUhOJZTYnrDx6R36onK61f142x9e3b/OmnAaD8c99n61fKe7guovi8Tjmg==,
+      }
+    engines: { node: '>=22' }
+    peerDependencies:
+      '@types/react': '*'
+      i18next: '>= 27.0.1'
+      react: '>= 18.0.0'
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      typescript:
+        optional: true
+
   react-is@17.0.2:
     resolution:
       {
@@ -3569,20 +3610,20 @@ packages:
       }
     hasBin: true
 
-  vike-react@0.6.31:
+  vike-react@0.6.35:
     resolution:
       {
-        integrity: sha512-xkaFc3wUCGwtNwnVRYrTVilqGs3KkwwumGj3eMg7IkLm4nL4PzhYbho5OgE39Tn48V8HqKIYlkvYCO9+UF87bQ==,
+        integrity: sha512-qcazxE76ELqEnfTrszPvhIM8+sXAdCWD6Hji506iJklAYnGmt9PNDRAmp9VvTgo05hJxBZj90aH7SV5OM6pVNg==,
       }
     peerDependencies:
       react: '>=19'
       react-dom: '>=19'
-      vike: '>=0.4.250'
+      vike: '>=0.5.0'
 
-  vike@0.4.268:
+  vike@0.5.1:
     resolution:
       {
-        integrity: sha512-C/CxI/mtXrnIfM9gP8ewwpJIBn0lQvDaHB0jyA67SYGeeQF3i2WRhC7iYIjQtQZ9ngklnjKpOiysw7K0HtGfYQ==,
+        integrity: sha512-/R/7ksfZpmssHxVTJ6Xwbj8n4NlqVz5EIxSi4xUxmgZkBYONQ9ObjL/KKFiPsEaZ1zP75yY3VOBahQ4mkNLr7Q==,
       }
     engines: { node: '>=20.19.0' }
     hasBin: true
@@ -5189,6 +5230,8 @@ snapshots:
 
   html-escaper@2.0.2: {}
 
+  html-parse-stringify@4.0.1: {}
+
   https-proxy-agent@5.0.1:
     dependencies:
       agent-base: 6.0.2
@@ -5197,6 +5240,10 @@ snapshots:
       - supports-color
 
   husky@9.1.7: {}
+
+  i18next@27.2.17(typescript@6.0.3):
+    optionalDependencies:
+      typescript: 6.0.3
 
   ignore@5.3.2: {}
 
@@ -5550,6 +5597,15 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
+  react-i18next@18.0.5(@types/react@19.3.4)(i18next@27.2.17(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3):
+    dependencies:
+      html-parse-stringify: 4.0.1
+      i18next: 27.2.17(typescript@6.0.3)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.4
+      typescript: 6.0.3
+
   react-is@17.0.2: {}
 
   react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
@@ -5794,14 +5850,14 @@ snapshots:
 
   uuid@14.0.3: {}
 
-  vike-react@0.6.31(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vike@0.4.268(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))):
+  vike-react@0.6.35(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vike@0.5.1(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-streaming: 0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      vike: 0.4.268(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))
+      vike: 0.5.1(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12))
 
-  vike@0.4.268(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)):
+  vike@0.5.1(react-streaming@0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)):
     dependencies:
       '@babel/core': 7.29.21
       '@babel/types': 7.29.20

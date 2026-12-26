@@ -1,36 +1,34 @@
-import { getRoutePath, type HelpPage, type Locale } from './getRoutePath.ts'
+import { getI18n } from '../i18n/index.ts'
+import {
+  DEFAULT_LOCALE,
+  getRoutePath,
+  LOCALES,
+  type HelpPage,
+  type Locale,
+} from './getRoutePath.ts'
 
 export const SITE_URL = 'https://minesweeper.is'
 
-const texts: Record<HelpPage | 'home', { title: string; description: string }> = {
-  home: {
-    title: 'Minesweeper Online - Play Classic',
-    description:
-      'Play Minesweeper online for free. The classic Windows puzzle game with a retro look: ' +
-      'Beginner, Intermediate, Expert or a custom size.',
-  },
-  'how-to-play': {
-    title: 'How to Play Minesweeper - Rules and Controls',
-    description:
-      'Learn how to play Minesweeper: reveal cells, flag mines, read the numbers and start ' +
-      'a new game.',
-  },
-  'terms-and-conditions': {
-    title: 'Terms of Use - Minesweeper Online',
-    description: 'The terms for playing Minesweeper on minesweeper.is.',
-  },
-  'privacy-policy': {
-    title: 'Privacy Policy - Minesweeper Online',
-    description: 'What minesweeper.is stores and collects, and how to change your choice.',
-  },
-}
+// Legal texts exist in English only until a translation has been reviewed.
+const isTranslated = (page: HelpPage | null) => page === null || page === 'how-to-play'
+
+const getUrl = (locale: Locale, page: HelpPage | null) => `${SITE_URL}${getRoutePath(locale, page)}`
 
 // Everything a page needs about itself, at build time and in the browser.
-export const getPageData = (locale: Locale, page: HelpPage | null) => ({
-  locale,
-  page,
-  url: `${SITE_URL}${getRoutePath(locale, page)}`,
-  ...texts[page ?? 'home'],
-})
+export const getPageData = (locale: Locale, page: HelpPage | null) => {
+  const { t } = getI18n(locale)
+  return {
+    locale,
+    page,
+    // An untranslated page points search engines to the English one.
+    url: getUrl(isTranslated(page) ? locale : DEFAULT_LOCALE, page),
+    // The same page in each language it is translated to.
+    alternates: isTranslated(page)
+      ? LOCALES.map((other) => ({ locale: other, url: getUrl(other, page) }))
+      : [],
+    title: t(`meta.${page ?? 'home'}.title`),
+    description: t(`meta.${page ?? 'home'}.description`),
+  }
+}
 
 export type PageData = ReturnType<typeof getPageData>

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minesweeper Online - Play Classic",
+      "description": "Play Minesweeper online for free. The classic Windows puzzle game with a retro look: Beginner, Intermediate, Expert or a custom size."
+    },
+    "how-to-play": {
+      "title": "How to Play Minesweeper - Rules and Controls",
+      "description": "Learn how to play Minesweeper: reveal cells, flag mines, read the numbers and start a new game."
+    },
+    "terms-and-conditions": {
+      "title": "Terms of Use - Minesweeper Online",
+      "description": "The terms for playing Minesweeper on minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy - Minesweeper Online",
+      "description": "What minesweeper.is stores and collects, and how to change your choice."
+    }
+  },
+  "menu": {
+    "game": "Game",
+    "help": "Help",
+    "new": "New",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "expert": "Expert",
+    "custom": "Custom...",
+    "marks": "Marks (?)",
+    "color": "Color",
+    "bestTimes": "Best Times...",
+    "exit": "Exit",
+    "helpTopics": "Help Topics",
+    "cookieSettings": "Cookie Settings",
+    "about": "About Minesweeper"
+  },
+  "custom": {
+    "title": "Custom Field",
+    "height": "Height:",
+    "width": "Width:",
+    "mines": "Mines:"
+  },
+  "buttons": { "ok": "OK", "cancel": "Cancel", "yes": "Yes", "no": "No" },
+  "cookies": {
+    "title": "Cookies",
+    "question": "We use Google Analytics cookies to see how the game is used. Do you want to allow them?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "A faithful remake of the classic Windows game.",
+    "built": "Built with React & TypeScript — play at minesweeper.is",
+    "source": "Source code on GitHub"
+  },
+  "help": {
+    "title": "Help",
+    "howToPlay": "How to play",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "englishOnly": ""
+  },
+  "howToPlay": {
+    "intro": "Clear every cell that isn't a mine.",
+    "steps": [
+      "Left-click a cell to reveal it.",
+      "Right-click to flag a mine — again for a ? when Marks is on.",
+      "A number is how many mines touch that cell.",
+      "Click the face (or press F2) to start a new game."
+    ]
+  }
+}

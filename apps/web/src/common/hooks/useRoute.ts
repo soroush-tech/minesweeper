@@ -5,7 +5,8 @@ export interface Route {
   locale: Locale
   // The help page being shown, if any.
   page: HelpPage | null
-  navigate: (page: HelpPage | null) => void
+  // Without a locale, the current one is kept.
+  navigate: (page: HelpPage | null, locale?: Locale) => void
   // For clicks on links to help pages.
   followLink: (event: MouseEvent, page: HelpPage) => void
 }
@@ -17,11 +18,15 @@ export const RouteContext = createContext<Route | null>(null)
 export const useRoute = (): Route => {
   const route = useContext(RouteContext)
   const [page, setPage] = useState<HelpPage | null>(null)
+  const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE)
   return (
     route ?? {
-      locale: DEFAULT_LOCALE,
+      locale,
       page,
-      navigate: setPage,
+      navigate: (next, nextLocale) => {
+        setPage(next)
+        if (nextLocale) setLocale(nextLocale)
+      },
       followLink: (event, next) => {
         event.preventDefault()
         setPage(next)

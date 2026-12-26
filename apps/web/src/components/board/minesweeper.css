@@ -389,6 +389,10 @@
   user-select: text;
 }
 
+.helpText {
+  display: block;
+}
+
 .helpContent h1 {
   margin: 0 0 8px;
   font-size: 18px;
