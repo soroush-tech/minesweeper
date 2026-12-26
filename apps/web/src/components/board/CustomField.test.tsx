@@ -58,4 +58,12 @@ describe('CustomField', () => {
     expect(onClose).toHaveBeenCalledTimes(2)
     expect(onSubmit).not.toHaveBeenCalled()
   })
+
+  it('starts with the given size', () => {
+    const initial = { rows: 12, cells: 20, mines: 30 }
+    render(<CustomField initial={initial} onSubmit={vi.fn()} onClose={vi.fn()} />)
+
+    const inputs = document.querySelectorAll<HTMLInputElement>('.customFieldRow input')
+    expect(Array.from(inputs).map((input) => input.value)).toEqual(['12', '20', '30'])
+  })
 })

@@ -11,6 +11,9 @@ type WindowProps = {
   // 'dialog' shows a single close button wired to `onClose`.
   variant?: 'app' | 'dialog'
   onClose?: () => void
+  // Greys out a dialog's close button, like maximize on the app window.
+  closeDisabled?: boolean
+  className?: string
   children: ReactNode
 }
 
@@ -19,7 +22,15 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 // Reusable classic Windows window chrome: the raised frame plus a title bar
 // with an optional icon, the title, and the top-right buttons. Drag the title
 // bar to move the window; it stays within the viewport.
-export const Window = ({ title, icon, variant = 'app', onClose, children }: WindowProps) => {
+export const Window = ({
+  title,
+  icon,
+  variant = 'app',
+  onClose,
+  closeDisabled,
+  className,
+  children,
+}: WindowProps) => {
   const windowRef = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
 
@@ -55,7 +66,7 @@ export const Window = ({ title, icon, variant = 'app', onClose, children }: Wind
   return (
     <div
       ref={windowRef}
-      className={`window${variant === 'dialog' ? ' dialog' : ''}`}
+      className={['window', variant === 'dialog' && 'dialog', className].filter(Boolean).join(' ')}
       style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
     >
       <div className="titleBar" onMouseDown={handleTitleBarMouseDown}>
@@ -70,12 +81,16 @@ export const Window = ({ title, icon, variant = 'app', onClose, children }: Wind
               <span className="windowButton disabled">
                 <img src={maximizeIcon} alt="maximize" />
               </span>
-              <span className="windowButton">
+              <span className="windowButton" onClick={onClose}>
                 <img src={closeIcon} alt="close" />
               </span>
             </>
           ) : (
-            <span className="windowButton" onClick={onClose}>
+            <span
+              className={closeDisabled ? 'windowButton disabled' : 'windowButton'}
+              aria-disabled={closeDisabled}
+              onClick={closeDisabled ? undefined : onClose}
+            >
               <img src={closeIcon} alt="close" />
             </span>
           )}

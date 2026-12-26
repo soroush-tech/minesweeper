@@ -1,0 +1,62 @@
+.taskbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 30px;
+  padding: 3px 4px;
+  border-top: 1px solid #f8fcf8;
+  background-color: #d0ccc0;
+  color: #000;
+  font-size: 14px;
+  -webkit-font-smoothing: none;
+  user-select: none;
+}
+
+.taskbar img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar .taskButton,
+.taskbar .tray {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 8px;
+}
+
+/* Raised while the game is blurred. */
+.taskbar .taskButton {
+  justify-content: flex-start;
+  width: 160px;
+  border: 2px outset #f8fcf8;
+  background-color: #d0ccc0;
+  color: #000;
+  font: inherit;
+  cursor: default;
+}
+
+/* Pressed in while the game has focus. */
+.taskbar .taskButton[aria-pressed='true'] {
+  border-style: inset;
+  background-color: #e8e4d8;
+}
+
+.taskbar .tray {
+  /* Stays on the right when the task button is gone. */
+  margin-left: auto;
+  border: 1px inset #f8fcf8;
+}
+
+/* The font's line box is uneven, so centre on the capitals themselves. */
+.taskbar .taskbarLabel {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}

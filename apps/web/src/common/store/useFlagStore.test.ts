@@ -76,4 +76,11 @@ describe('useFlagStore', () => {
     expect(flagCount(getState().boards['a'])).toBe(1)
     expect(flagCount(getState().boards['b'])).toBe(0)
   })
+
+  it('saves marks and settings but not the mine count', () => {
+    getState().cycleFlag(BOARD, '0:0')
+    const saved = JSON.parse(localStorage.getItem('minesweeper-flags')!).state
+
+    expect(saved).toEqual({ marks: true, color: true, boards: { [BOARD]: { '0:0': 'flag' } } })
+  })
 })

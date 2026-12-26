@@ -83,7 +83,8 @@ class MineField {
     if (isEmpty(board)) {
       return {}
     }
-    const isGameOver = board.start != null && board.end != null
+    // Mines are only shown for a lost game, matching what `update` returns.
+    const isGameOver = board.start != null && board.end != null && !board.win
     return {
       ...board,
       field: board?.field.map((row) => row.map((cell) => transformCellForClient(cell, isGameOver))),

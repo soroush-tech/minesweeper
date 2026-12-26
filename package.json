@@ -13,14 +13,15 @@
     "tsc": "turbo run tsc",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
+    "check:release-notes": "node scripts/check-release-notes.mjs",
     "preview": "pnpm --filter @minesweeper/web preview",
     "deploy": "pnpm --filter @minesweeper/web deploy"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "prettier": "^3.9.1",
+    "prettier": "^3.10.3",
     "pretty-quick": "^4.2.2",
-    "turbo": "^2.10.0"
+    "turbo": "^2.11.17"
   },
   "packageManager": "pnpm@11.5.1"
 }

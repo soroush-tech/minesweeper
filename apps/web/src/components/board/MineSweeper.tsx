@@ -4,11 +4,14 @@ import './minesweeper.css'
 import windowIcon from '../../assets/window-icon.svg'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useGameStore } from '../../common/store/useGameStore'
+import { selectGameFocused, useFocusStore } from '../../common/store/useFocusStore'
 import { Window } from '../../common/components/Window'
 import { WindowBar } from './WindowBar'
 import { CustomField } from './CustomField'
 import { HelpWindow } from './HelpWindow'
 import { AboutWindow } from './AboutWindow'
+import { CookieConsent } from './CookieConsent'
 import { Board } from './Board'
 
 // Classic difficulty presets: `rows` is the board height, `cells` the width.
@@ -21,24 +24,29 @@ const presets: Record<string, Options> = {
 export const MineSweeper = () => {
   const queryClient = useQueryClient()
   const color = useFlagStore((state) => state.color)
-  const [options, setOptions] = useState<Options>(presets.Beginner)
-  const [difficulty, setDifficulty] = useState('Beginner')
+  const focused = useFocusStore(selectGameFocused)
+  const open = useFocusStore((state) => state.open)
+  const closeGame = useFocusStore((state) => state.closeGame)
+  const custom = useGameStore((state) => state.custom)
+  const options = useGameStore((state) => state.options)
+  const difficulty = useGameStore((state) => state.difficulty)
+  const saveGame = useGameStore((state) => state.startGame)
   const [generation, setGeneration] = useState(0)
   const [customOpen, setCustomOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [cookiesOpen, setCookiesOpen] = useState(false)
 
   // Start a fresh board of the given size. Remounting Board (via the changed
   // key) resets its query id to 'new', and dropping the cached 'new' board
   // forces a refetch so the mock regenerates the field at the new dimensions.
   const startGame = useCallback(
     (label: string, newOptions: Options) => {
-      setOptions(newOptions)
-      setDifficulty(label)
+      saveGame(label, newOptions)
       queryClient.removeQueries({ queryKey: ['board', 'new'] })
       setGeneration((value) => value + 1)
     },
-    [queryClient],
+    [queryClient, saveGame],
   )
 
   // F2 starts a new game (Game/Help menu accelerators live in WindowBar).
@@ -47,14 +55,14 @@ export const MineSweeper = () => {
     const onKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement)?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA') return
-      if (event.key === 'F2') {
+      if (event.key === 'F2' && open) {
         event.preventDefault()
         startGame(difficulty, options)
       }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [difficulty, options, startGame])
+  }, [difficulty, options, startGame, open])
 
   const handleSelect = (label: string) => {
     if (label === 'New') {
@@ -70,11 +78,24 @@ export const MineSweeper = () => {
       setHelpOpen(true)
       return
     }
+    if (label === 'Cookie Settings') {
+      setCookiesOpen(true)
+      return
+    }
     if (label === 'About Minesweeper') {
       setAboutOpen(true)
       return
     }
     if (presets[label]) startGame(label, presets[label])
+  }
+
+  const handleClose = () => {
+    setCustomOpen(false)
+    setHelpOpen(false)
+    setAboutOpen(false)
+    // So that reopening after a finished game asks for a fresh board.
+    queryClient.removeQueries({ queryKey: ['board', 'new'] })
+    closeGame()
   }
 
   const applyCustom = (newOptions: Options) => {
@@ -83,14 +104,19 @@ export const MineSweeper = () => {
   }
 
   return (
-    <div className={`minesweeper${color ? '' : ' grayscale'}`}>
-      <Window title="Minesweeper" icon={windowIcon}>
-        <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
-        <Board key={generation} options={options} />
-      </Window>
-      {customOpen && <CustomField onSubmit={applyCustom} onClose={() => setCustomOpen(false)} />}
+    <div className={`minesweeper${color ? '' : ' grayscale'}${focused ? '' : ' blurred'}`}>
+      {open && (
+        <Window title="Minesweeper" icon={windowIcon} onClose={handleClose}>
+          <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
+          <Board key={generation} options={options} />
+        </Window>
+      )}
+      {customOpen && (
+        <CustomField initial={custom} onSubmit={applyCustom} onClose={() => setCustomOpen(false)} />
+      )}
       {helpOpen && <HelpWindow onClose={() => setHelpOpen(false)} />}
       {aboutOpen && <AboutWindow onClose={() => setAboutOpen(false)} />}
+      <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />
     </div>
   )
 }

@@ -1,26 +1,40 @@
+import { useState } from 'react'
 import { Window } from '../../common/components/Window'
+import { helpTopics } from './helpTopics'
 
 type HelpWindowProps = {
   onClose: () => void
 }
 
-// A small Help dialog, opened from the "Help" menu or the H shortcut.
+// The classic two-pane Help viewer: topics on the left, the chosen one on the
+// right. Opened from the "Help" menu.
 export const HelpWindow = ({ onClose }: HelpWindowProps) => {
+  const [selected, setSelected] = useState(helpTopics[0])
+
   return (
-    <Window title="Help" variant="dialog" onClose={onClose}>
-      <div className="helpBody">
-        <p>Clear every cell that isn&apos;t a mine.</p>
-        <ul>
-          <li>Left-click a cell to reveal it.</li>
-          <li>Right-click to flag a mine — again for a ? when Marks is on.</li>
-          <li>A number is how many mines touch that cell.</li>
-          <li>Click the face (or press F2) to start a new game.</li>
+    <Window title="Help" variant="dialog" className="helpWindow" onClose={onClose}>
+      <div className="helpViewer">
+        <ul className="helpContents">
+          {helpTopics.map((topic) => (
+            <li key={topic.title}>
+              <button
+                className="helpTopic"
+                aria-current={topic === selected}
+                onClick={() => setSelected(topic)}
+              >
+                <span className="helpIcon" aria-hidden="true">
+                  ?
+                </span>
+                <span className="helpTopicTitle">{topic.title}</span>
+              </button>
+            </li>
+          ))}
         </ul>
-        <div className="helpButtons">
-          <button className="windowButton dialogButton" onClick={onClose}>
-            OK
-          </button>
-        </div>
+        {/* Keyed so each topic starts scrolled to the top. */}
+        <article key={selected.title} className="helpContent">
+          <h2>{selected.title}</h2>
+          {selected.body}
+        </article>
       </div>
     </Window>
   )

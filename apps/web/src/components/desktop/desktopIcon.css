@@ -1,0 +1,50 @@
+.desktopIcon {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    12px/1.2 'W95FA',
+    'pixel-art',
+    sans-serif;
+  cursor: default;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Scoped past the light-scheme `button` background in index.css. */
+button.desktopIcon {
+  background: none;
+}
+
+.desktopIconImage {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.desktopIconImage img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.desktopIconImage .shortcutArrow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+}
+
+.desktopIcon:focus-visible {
+  outline: 1px dotted #fff;
+}

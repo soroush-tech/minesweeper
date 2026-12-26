@@ -10,8 +10,14 @@ export const AboutWindow = ({ onClose }: AboutWindowProps) => {
     <Window title="About Minesweeper" variant="dialog" onClose={onClose}>
       <div className="helpBody">
         <p>Minesweeper</p>
+        <p>Version {__APP_VERSION__}</p>
         <p>A faithful remake of the classic Windows game.</p>
         <p>Built with React &amp; TypeScript — play at minesweeper.is</p>
+        <p>
+          <a href="https://github.com/soroush-tech/minesweeper" target="_blank" rel="noreferrer">
+            Source code on GitHub
+          </a>
+        </p>
         <div className="helpButtons">
           <button className="windowButton dialogButton" onClick={onClose}>
             OK

@@ -1,16 +1,12 @@
 name: Deploy Web (GitHub Pages)
 
 # Deploys apps/web to GitHub Pages: manual dispatch only — never from a push, PR
-# merge, or CI completion. A release is a deliberate act with required,
-# human-written notes; every deploy creates a matching git tag + GitHub Release.
+# merge, or CI completion. A release is a deliberate act: bump the version in
+# apps/web/package.json and write apps/web/release-notes/<version>.md. Every
+# deploy creates a matching git tag + GitHub Release from those notes.
 
 on:
   workflow_dispatch:
-    inputs:
-      notes:
-        description: Release notes (markdown) for the GitHub Release — use \n for line breaks
-        required: true
-        type: string
 
 concurrency:
   group: deploy-web
@@ -36,6 +32,19 @@ jobs:
       - name: Read web app version
         id: version
         run: echo "version=$(node -p "require('./apps/web/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Stop before deploying, rather than publishing without a release.
+      - name: Require release notes and an unreleased version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node scripts/check-release-notes.mjs
+          if gh release view "web@$VERSION" >/dev/null 2>&1; then
+            echo "web@$VERSION is already released. Bump the version in apps/web/package.json."
+            exit 1
+          fi
 
       - name: Read Node.js version from .nvmrc
         id: node-version
@@ -85,11 +94,7 @@ jobs:
 
   # Tag + GitHub Release for the deployed version — gated on the release's
   # existence so a rerun can repair a missing release after a successful deploy.
-  # Notes are the required `notes` input; context values go through env (never
-  # spliced into shell) and --notes-file avoids escaping arbitrary markdown.
-  # Parameter expansion turns only the literal `\n` escapes from the single-line
-  # dispatch input into real line breaks (workflow_dispatch has no multiline
-  # field), leaving other backslash sequences untouched.
+  # The notes are the version's file in apps/web/release-notes.
   release:
     needs: [build, deploy]
     runs-on: ubuntu-latest
@@ -97,20 +102,23 @@ jobs:
       contents: write # create the GitHub Release + tag
     timeout-minutes: 15
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          NOTES: ${{ inputs.notes }}
           VERSION: ${{ needs.build.outputs.version }}
           TARGET: ${{ github.sha }}
         run: |
           tag="web@$VERSION"
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "⏭️ GitHub Release \`$tag\` already exists — skipped (bump apps/web version to release)." >> "$GITHUB_STEP_SUMMARY"
+            echo "⏭️ GitHub Release \`$tag\` already exists — skipped." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          notes=${NOTES//'\n'/$'\n'}
-          printf '%s' "$notes" > release-notes.md
-          gh release create "$tag" --target "$TARGET" --title "$tag" --notes-file release-notes.md
+          gh release create "$tag" --target "$TARGET" --title "$tag" \
+            --notes-file "apps/web/release-notes/$VERSION.md"
           echo "### 🏷️ Released \`$tag\`" >> "$GITHUB_STEP_SUMMARY"

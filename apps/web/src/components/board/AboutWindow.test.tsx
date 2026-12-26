@@ -6,6 +6,11 @@ describe('AboutWindow', () => {
     render(<AboutWindow onClose={vi.fn()} />)
     expect(screen.getByText('About Minesweeper')).toBeInTheDocument()
     expect(screen.getByText(/faithful remake/i)).toBeInTheDocument()
+    expect(screen.getByText(/^Version \d+\.\d+\.\d+$/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Source code on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/soroush-tech/minesweeper',
+    )
   })
 
   it('closes from OK and the title-bar close button', () => {
