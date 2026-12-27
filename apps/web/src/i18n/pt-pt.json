@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Campo Minado online - Jogue o clássico",
+      "description": "Jogue Campo Minado online gratuitamente. O clássico quebra-cabeças do Windows com aspeto retro: Principiante, Intermédio, Perito ou tamanho personalizado."
+    },
+    "how-to-play": {
+      "title": "Como jogar Campo Minado - Regras e controlos",
+      "description": "Aprenda a jogar Campo Minado: revele quadrados, marque minas, leia os números e comece um novo jogo."
+    },
+    "terms-and-conditions": {
+      "title": "Termos de utilização - Campo Minado online",
+      "description": "Os termos para jogar Campo Minado em minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Política de privacidade - Campo Minado online",
+      "description": "O que o minesweeper.is guarda e recolhe, e como alterar a sua escolha."
+    }
+  },
+  "menu": {
+    "game": "Jogo",
+    "help": "Ajuda",
+    "new": "Novo",
+    "beginner": "Principiante",
+    "intermediate": "Intermédio",
+    "expert": "Perito",
+    "custom": "Personalizado...",
+    "marks": "Marcas (?)",
+    "color": "Cor",
+    "bestTimes": "Melhores tempos...",
+    "exit": "Sair",
+    "helpTopics": "Tópicos da Ajuda",
+    "cookieSettings": "Definições de cookies",
+    "about": "Acerca do Campo Minado",
+    "language": "Idioma"
+  },
+  "custom": {
+    "title": "Campo personalizado",
+    "height": "Altura:",
+    "width": "Largura:",
+    "mines": "Minas:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Utilizamos cookies do Google Analytics para ver como o jogo é utilizado. Pretende permiti-los?"
+  },
+  "about": {
+    "version": "Versão {{version}}",
+    "remake": "Uma recriação fiel do clássico jogo do Windows.",
+    "built": "Feito com React e TypeScript: jogue em minesweeper.is",
+    "source": "Código-fonte no GitHub"
+  },
+  "help": {
+    "title": "Ajuda",
+    "howToPlay": "Como jogar",
+    "terms": "Termos de utilização",
+    "privacy": "Política de privacidade",
+    "englishOnly": "Este texto está disponível apenas em inglês."
+  },
+  "howToPlay": {
+    "intro": "Revele todos os quadrados que não têm mina.",
+    "sections": [
+      {
+        "title": "Controlos",
+        "items": [
+          {
+            "label": "Revelar um quadrado",
+            "text": "Clique com o botão esquerdo, ou toque no telemóvel. O primeiro clique é sempre seguro."
+          },
+          {
+            "label": "Marcar uma mina",
+            "text": "Clique com o botão direito, ou mantenha premido no telemóvel, para marcar um quadrado que sabe ter uma mina e não o abrir sem querer. Com Marcas ativado, repita para colocar um ?."
+          },
+          {
+            "label": "Novo jogo",
+            "text": "Clique na cara ou prima F2."
+          }
+        ]
+      },
+      {
+        "title": "Como ler o tabuleiro",
+        "items": [
+          {
+            "label": "Quadrado vazio",
+            "text": "Nenhuma mina lhe toca, por isso o jogo abre os quadrados vizinhos por si."
+          },
+          {
+            "label": "Número (1–8)",
+            "text": "Quantas minas tocam nesse quadrado, incluindo na diagonal."
+          },
+          {
+            "label": "Ganhar ou perder",
+            "text": "Abra todos os quadrados sem mina para ganhar; não é preciso marcar as minas. Clicar numa mina termina o jogo."
+          }
+        ]
+      },
+      {
+        "title": "Lógica rápida e dicas",
+        "items": [
+          {
+            "label": "Conte os vizinhos fechados",
+            "text": "Se um 1 tiver apenas um quadrado vizinho fechado, a mina está aí. Se um 2 já toca em duas minas encontradas, os outros vizinhos são seguros."
+          },
+          {
+            "label": "Avance a partir das zonas vazias",
+            "text": "Quando se abrir uma zona, avance pelas suas margens, onde há menos vizinhos para acompanhar."
+          }
+        ]
+      }
+    ]
+  }
+}

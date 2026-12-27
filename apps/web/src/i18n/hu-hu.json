@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Aknakereső online - Játszd a klasszikust",
+      "description": "Játssz az Aknakeresővel ingyen online. A klasszikus Windows-os fejtörő retró külsővel: Kezdő, Haladó, Mester vagy egyéni méret."
+    },
+    "how-to-play": {
+      "title": "Az Aknakereső játékszabályai és irányítása",
+      "description": "Tanulj meg aknakeresőzni: fedj fel mezőket, jelöld meg az aknákat, olvasd a számokat és kezdj új játékot."
+    },
+    "terms-and-conditions": {
+      "title": "Felhasználási feltételek - Aknakereső online",
+      "description": "Az Aknakereső játék feltételei a minesweeper.is oldalon."
+    },
+    "privacy-policy": {
+      "title": "Adatvédelmi irányelvek - Aknakereső online",
+      "description": "Mit tárol és gyűjt a minesweeper.is, és hogyan módosíthatod a választásodat."
+    }
+  },
+  "menu": {
+    "game": "Játék",
+    "help": "Súgó",
+    "new": "Új",
+    "beginner": "Kezdő",
+    "intermediate": "Haladó",
+    "expert": "Mester",
+    "custom": "Egyéni...",
+    "marks": "Kérdőjelek (?)",
+    "color": "Színes",
+    "bestTimes": "Legjobb idők...",
+    "exit": "Kilépés",
+    "helpTopics": "Súgótémakörök",
+    "cookieSettings": "Sütibeállítások",
+    "about": "Az Aknakereső névjegye",
+    "language": "Nyelv"
+  },
+  "custom": {
+    "title": "Egyéni mező",
+    "height": "Magasság:",
+    "width": "Szélesség:",
+    "mines": "Aknák:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Mégse",
+    "yes": "Igen",
+    "no": "Nem"
+  },
+  "cookies": {
+    "title": "Sütik",
+    "question": "A Google Analytics sütijeivel nézzük meg, hogyan használják a játékot. Engedélyezed őket?"
+  },
+  "about": {
+    "version": "Verzió: {{version}}",
+    "remake": "A klasszikus Windows-játék hű újraalkotása.",
+    "built": "React és TypeScript segítségével készült: játssz a minesweeper.is oldalon",
+    "source": "Forráskód a GitHubon"
+  },
+  "help": {
+    "title": "Súgó",
+    "howToPlay": "Játékszabályok",
+    "terms": "Felhasználási feltételek",
+    "privacy": "Adatvédelmi irányelvek",
+    "englishOnly": "Ez a szöveg csak angolul érhető el."
+  },
+  "howToPlay": {
+    "intro": "Fedj fel minden mezőt, amelyen nincs akna.",
+    "sections": [
+      {
+        "title": "Irányítás",
+        "items": [
+          {
+            "label": "Mező felfedése",
+            "text": "Kattints rá bal gombbal, vagy koppints rá telefonon. Az első kattintás mindig biztonságos."
+          },
+          {
+            "label": "Akna megjelölése",
+            "text": "Kattints jobb gombbal, vagy tartsd nyomva telefonon, hogy megjelöld az aknás mezőt, és ne nyisd ki véletlenül. Bekapcsolt Kérdőjelekkel ismételd meg a ? jelhez."
+          },
+          {
+            "label": "Új játék",
+            "text": "Kattints az arcra, vagy nyomd meg az F2 billentyűt."
+          }
+        ]
+      },
+      {
+        "title": "A tábla olvasása",
+        "items": [
+          {
+            "label": "Üres mező",
+            "text": "Egy akna sem érinti, ezért a játék helyetted nyitja ki a szomszédos mezőket."
+          },
+          {
+            "label": "Szám (1–8)",
+            "text": "Ennyi akna érinti a mezőt, átlósan is."
+          },
+          {
+            "label": "Győzelem és vereség",
+            "text": "A győzelemhez nyisd ki az összes aknamentes mezőt; az aknákat nem kell megjelölni. Ha aknára kattintasz, a játék véget ér."
+          }
+        ]
+      },
+      {
+        "title": "Gyors logika és tippek",
+        "items": [
+          {
+            "label": "Számold a zárt szomszédokat",
+            "text": "Ha egy 1-esnek csak egy zárt szomszédja van, ott az akna. Ha egy 2-es már két megtalált aknát érint, a többi szomszédja biztonságos."
+          },
+          {
+            "label": "Haladj az üres részektől",
+            "text": "Ha megnyílik egy terület, haladj a szélei mentén, ahol kevesebb szomszédra kell figyelni."
+          }
+        ]
+      }
+    ]
+  }
+}

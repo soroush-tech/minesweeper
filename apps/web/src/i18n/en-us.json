@@ -31,7 +31,8 @@
     "exit": "Exit",
     "helpTopics": "Help Topics",
     "cookieSettings": "Cookie Settings",
-    "about": "About Minesweeper"
+    "about": "About Minesweeper",
+    "language": "Language"
   },
   "custom": {
     "title": "Custom Field",
@@ -39,7 +40,12 @@
     "width": "Width:",
     "mines": "Mines:"
   },
-  "buttons": { "ok": "OK", "cancel": "Cancel", "yes": "Yes", "no": "No" },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
+  },
   "cookies": {
     "title": "Cookies",
     "question": "We use Google Analytics cookies to see how the game is used. Do you want to allow them?"

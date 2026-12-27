@@ -87,6 +87,12 @@
     text-decoration: underline;
   }
 
+  .menuItem:lang(zh)::first-letter,
+  .menuItem:lang(ja)::first-letter,
+  .menuItem:lang(ko)::first-letter {
+    text-decoration: none;
+  }
+
   .menuDropdown {
     display: flex;
     flex-direction: column;
@@ -115,6 +121,63 @@
     white-space: nowrap;
   }
 
+  .menuSubmenuWrapper {
+    display: block;
+    position: relative;
+  }
+
+  /* Beside its entry, growing upwards as the entry sits low in the menu. */
+  .menuSubmenu {
+    top: auto;
+    bottom: -4px;
+    /* Past the menu's padding and border, so the two do not overlap. */
+    left: calc(100% + 4px);
+    /* Its full width, which keeps the two columns equal and the line in the middle. */
+    width: max-content;
+    animation: none;
+    flex-direction: row;
+  }
+
+  .menuColumn {
+    flex-direction: column;
+    flex-shrink: 0;
+    min-width: 140px;
+  }
+
+  /* Drawn like the lines between menu groups, standing up. */
+  .menuColumnSeparator {
+    margin: 2px 3px;
+    border-left: 1px solid var(--sep-dark);
+    border-right: 1px solid var(--sep-light);
+  }
+
+  /* Keeps the list open while the pointer crosses over from its entry. */
+  .menuSubmenu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -6px;
+    width: 6px;
+  }
+
+  /* No room beside the menu on a narrow screen, so the list scrolls inside it. */
+  @media (max-width: 768px) {
+    .menuSubmenu {
+      position: static;
+      flex-direction: column;
+      width: auto;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+
+    .menuSubmenu::before,
+    .menuColumnSeparator {
+      display: none;
+    }
+  }
+
+  .menuDropdownItem.active,
   .menuDropdownItem:hover {
     background-color: var(--menu-hl-bg);
     color: var(--menu-hl-text);

@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Campo minato online - Gioca al classico",
+      "description": "Gioca gratis a Campo minato online. Il classico rompicapo di Windows in stile retrò: Principiante, Intermedio, Esperto o dimensione personalizzata."
+    },
+    "how-to-play": {
+      "title": "Come giocare a Campo minato - Regole e comandi",
+      "description": "Impara a giocare a Campo minato: scopri le caselle, segna le mine, leggi i numeri e inizia una nuova partita."
+    },
+    "terms-and-conditions": {
+      "title": "Termini di utilizzo - Campo minato online",
+      "description": "I termini per giocare a Campo minato su minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Informativa sulla privacy - Campo minato online",
+      "description": "Cosa memorizza e raccoglie minesweeper.is e come cambiare la tua scelta."
+    }
+  },
+  "menu": {
+    "game": "Partita",
+    "help": "Aiuto",
+    "new": "Nuova",
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "expert": "Esperto",
+    "custom": "Personalizzato...",
+    "marks": "Contrassegni (?)",
+    "color": "Colore",
+    "bestTimes": "Tempi migliori...",
+    "exit": "Esci",
+    "helpTopics": "Guida in linea",
+    "cookieSettings": "Impostazioni cookie",
+    "about": "Informazioni su Campo minato",
+    "language": "Lingua"
+  },
+  "custom": {
+    "title": "Campo personalizzato",
+    "height": "Altezza:",
+    "width": "Larghezza:",
+    "mines": "Mine:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Annulla",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "cookies": {
+    "title": "Cookie",
+    "question": "Usiamo i cookie di Google Analytics per capire come viene usato il gioco. Vuoi consentirli?"
+  },
+  "about": {
+    "version": "Versione {{version}}",
+    "remake": "Un fedele rifacimento del classico gioco di Windows.",
+    "built": "Realizzato con React e TypeScript: gioca su minesweeper.is",
+    "source": "Codice sorgente su GitHub"
+  },
+  "help": {
+    "title": "Aiuto",
+    "howToPlay": "Come si gioca",
+    "terms": "Termini di utilizzo",
+    "privacy": "Informativa sulla privacy",
+    "englishOnly": "Questo testo è disponibile solo in inglese."
+  },
+  "howToPlay": {
+    "intro": "Scopri tutte le caselle che non nascondono una mina.",
+    "sections": [
+      {
+        "title": "Comandi",
+        "items": [
+          {
+            "label": "Scoprire una casella",
+            "text": "Fai clic sinistro, o toccala sul cellulare. Il primo clic è sempre sicuro."
+          },
+          {
+            "label": "Segnare una mina",
+            "text": "Fai clic destro, o tieni premuto sul cellulare, per segnare una casella che sai contenere una mina e non aprirla per sbaglio. Con Contrassegni attivo, ripeti per mettere un ?."
+          },
+          {
+            "label": "Nuova partita",
+            "text": "Fai clic sulla faccina o premi F2."
+          }
+        ]
+      },
+      {
+        "title": "Come leggere il campo",
+        "items": [
+          {
+            "label": "Casella vuota",
+            "text": "Nessuna mina la tocca, quindi il gioco apre per te le caselle vicine."
+          },
+          {
+            "label": "Numero (1–8)",
+            "text": "Quante mine toccano quella casella, anche in diagonale."
+          },
+          {
+            "label": "Vincere o perdere",
+            "text": "Apri tutte le caselle senza mina per vincere; non serve segnare le mine. Se fai clic su una mina, la partita finisce."
+          }
+        ]
+      },
+      {
+        "title": "Logica e consigli",
+        "items": [
+          {
+            "label": "Conta le vicine chiuse",
+            "text": "Se un 1 ha una sola casella vicina chiusa, lì c'è la mina. Se un 2 tocca già due mine trovate, le altre vicine sono sicure."
+          },
+          {
+            "label": "Parti dalle zone vuote",
+            "text": "Quando si apre una zona, avanza lungo i suoi bordi, dove ci sono meno vicine da controllare."
+          }
+        ]
+      }
+    ]
+  }
+}

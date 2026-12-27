@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Campo Minado online - Jogue o clássico",
+      "description": "Jogue Campo Minado online de graça. O clássico quebra-cabeça do Windows com visual retrô: Iniciante, Intermediário, Especialista ou tamanho personalizado."
+    },
+    "how-to-play": {
+      "title": "Como jogar Campo Minado - Regras e controles",
+      "description": "Aprenda a jogar Campo Minado: revele casas, marque minas, leia os números e comece um novo jogo."
+    },
+    "terms-and-conditions": {
+      "title": "Termos de uso - Campo Minado online",
+      "description": "Os termos para jogar Campo Minado em minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Política de privacidade - Campo Minado online",
+      "description": "O que o minesweeper.is armazena e coleta, e como mudar sua escolha."
+    }
+  },
+  "menu": {
+    "game": "Jogo",
+    "help": "Ajuda",
+    "new": "Novo",
+    "beginner": "Iniciante",
+    "intermediate": "Intermediário",
+    "expert": "Especialista",
+    "custom": "Personalizado...",
+    "marks": "Marcas (?)",
+    "color": "Cor",
+    "bestTimes": "Melhores tempos...",
+    "exit": "Sair",
+    "helpTopics": "Tópicos da Ajuda",
+    "cookieSettings": "Configurações de cookies",
+    "about": "Sobre o Campo Minado",
+    "language": "Idioma"
+  },
+  "custom": {
+    "title": "Campo personalizado",
+    "height": "Altura:",
+    "width": "Largura:",
+    "mines": "Minas:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Usamos cookies do Google Analytics para ver como o jogo é usado. Deseja permiti-los?"
+  },
+  "about": {
+    "version": "Versão {{version}}",
+    "remake": "Uma recriação fiel do clássico jogo do Windows.",
+    "built": "Feito com React e TypeScript: jogue em minesweeper.is",
+    "source": "Código-fonte no GitHub"
+  },
+  "help": {
+    "title": "Ajuda",
+    "howToPlay": "Como jogar",
+    "terms": "Termos de uso",
+    "privacy": "Política de privacidade",
+    "englishOnly": "Este texto está disponível apenas em inglês."
+  },
+  "howToPlay": {
+    "intro": "Revele todas as casas que não têm mina.",
+    "sections": [
+      {
+        "title": "Controles",
+        "items": [
+          {
+            "label": "Revelar uma casa",
+            "text": "Clique com o botão esquerdo, ou toque no celular. O primeiro clique é sempre seguro."
+          },
+          {
+            "label": "Marcar uma mina",
+            "text": "Clique com o botão direito, ou toque e segure no celular, para marcar uma casa que você sabe que tem mina e não abri-la sem querer. Com Marcas ativado, repita para colocar um ?."
+          },
+          {
+            "label": "Novo jogo",
+            "text": "Clique no rosto ou pressione F2."
+          }
+        ]
+      },
+      {
+        "title": "Como ler o tabuleiro",
+        "items": [
+          {
+            "label": "Casa em branco",
+            "text": "Nenhuma mina encosta nela, então o jogo abre as casas vizinhas para você."
+          },
+          {
+            "label": "Número (1–8)",
+            "text": "Quantas minas encostam nessa casa, inclusive na diagonal."
+          },
+          {
+            "label": "Ganhar ou perder",
+            "text": "Abra todas as casas sem mina para ganhar; não é preciso marcar as minas. Clicar em uma mina encerra o jogo."
+          }
+        ]
+      },
+      {
+        "title": "Lógica rápida e dicas",
+        "items": [
+          {
+            "label": "Conte as vizinhas fechadas",
+            "text": "Se um 1 tem apenas uma casa vizinha fechada, a mina está nela. Se um 2 já encosta em duas minas encontradas, as outras vizinhas são seguras."
+          },
+          {
+            "label": "Avance a partir das áreas vazias",
+            "text": "Quando uma área se abrir, avance pelas bordas dela, onde há menos vizinhas para acompanhar."
+          }
+        ]
+      }
+    ]
+  }
+}

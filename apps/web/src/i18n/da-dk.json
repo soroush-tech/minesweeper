@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minestryger online - Spil klassikeren",
+      "description": "Spil Minestryger online gratis. Det klassiske Windows-puslespil i retrostil: Begynder, Øvet, Ekspert eller din egen størrelse."
+    },
+    "how-to-play": {
+      "title": "Sådan spiller du Minestryger - Regler og styring",
+      "description": "Lær at spille Minestryger: afdæk felter, markér miner, læs tallene og start et nyt spil."
+    },
+    "terms-and-conditions": {
+      "title": "Vilkår for brug - Minestryger online",
+      "description": "Vilkårene for at spille Minestryger på minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Privatlivspolitik - Minestryger online",
+      "description": "Hvad minesweeper.is gemmer og indsamler, og hvordan du ændrer dit valg."
+    }
+  },
+  "menu": {
+    "game": "Spil",
+    "help": "Hjælp",
+    "new": "Nyt",
+    "beginner": "Begynder",
+    "intermediate": "Øvet",
+    "expert": "Ekspert",
+    "custom": "Brugerdefineret...",
+    "marks": "Mærker (?)",
+    "color": "Farve",
+    "bestTimes": "Bedste tider...",
+    "exit": "Afslut",
+    "helpTopics": "Hjælpeemner",
+    "cookieSettings": "Cookieindstillinger",
+    "about": "Om Minestryger",
+    "language": "Sprog"
+  },
+  "custom": {
+    "title": "Brugerdefineret felt",
+    "height": "Højde:",
+    "width": "Bredde:",
+    "mines": "Miner:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Annuller",
+    "yes": "Ja",
+    "no": "Nej"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Vi bruger cookies fra Google Analytics til at se, hvordan spillet bruges. Vil du tillade dem?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "En tro genskabelse af det klassiske Windows-spil.",
+    "built": "Bygget med React og TypeScript: spil på minesweeper.is",
+    "source": "Kildekode på GitHub"
+  },
+  "help": {
+    "title": "Hjælp",
+    "howToPlay": "Sådan spiller du",
+    "terms": "Vilkår for brug",
+    "privacy": "Privatlivspolitik",
+    "englishOnly": "Denne tekst findes kun på engelsk."
+  },
+  "howToPlay": {
+    "intro": "Afdæk alle felter, der ikke skjuler en mine.",
+    "sections": [
+      {
+        "title": "Styring",
+        "items": [
+          {
+            "label": "Afdæk et felt",
+            "text": "Venstreklik, eller tryk på feltet på mobilen. Dit første klik er altid sikkert."
+          },
+          {
+            "label": "Markér en mine",
+            "text": "Højreklik, eller hold fingeren nede på mobilen, for at markere et felt med en mine, så du ikke åbner det ved et uheld. Er Mærker slået til, giver endnu et klik et ?."
+          },
+          {
+            "label": "Nyt spil",
+            "text": "Klik på ansigtet, eller tryk på F2."
+          }
+        ]
+      },
+      {
+        "title": "Sådan læser du brættet",
+        "items": [
+          {
+            "label": "Tomt felt",
+            "text": "Ingen miner rører det, så spillet åbner nabofelterne for dig."
+          },
+          {
+            "label": "Tal (1–8)",
+            "text": "Hvor mange miner der rører feltet, også diagonalt."
+          },
+          {
+            "label": "Vind eller tab",
+            "text": "Åbn alle felter uden miner for at vinde; du behøver ikke markere minerne. Klikker du på en mine, er spillet slut."
+          }
+        ]
+      },
+      {
+        "title": "Hurtig logik og tips",
+        "items": [
+          {
+            "label": "Tæl de uåbnede naboer",
+            "text": "Har et 1-tal kun ét uåbnet nabofelt, ligger minen der. Rører et 2-tal allerede to miner, du har fundet, er de øvrige naboer sikre."
+          },
+          {
+            "label": "Arbejd ud fra de tomme områder",
+            "text": "Når et område åbner sig, så arbejd langs kanten, hvor der er færre naboer at holde styr på."
+          }
+        ]
+      }
+    ]
+  }
+}

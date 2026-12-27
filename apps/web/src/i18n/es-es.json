@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Buscaminas online - Juega al clásico",
+      "description": "Juega gratis al Buscaminas online. El clásico rompecabezas de Windows con aspecto retro: Principiante, Intermedio, Experto o tamaño personalizado."
+    },
+    "how-to-play": {
+      "title": "Cómo jugar al Buscaminas - Reglas y controles",
+      "description": "Aprende a jugar al Buscaminas: descubre casillas, marca minas, lee los números y empieza una partida nueva."
+    },
+    "terms-and-conditions": {
+      "title": "Condiciones de uso - Buscaminas online",
+      "description": "Las condiciones para jugar al Buscaminas en minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Política de privacidad - Buscaminas online",
+      "description": "Qué guarda y recoge minesweeper.is y cómo cambiar tu elección."
+    }
+  },
+  "menu": {
+    "game": "Juego",
+    "help": "Ayuda",
+    "new": "Nuevo",
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "expert": "Experto",
+    "custom": "Personalizado...",
+    "marks": "Marcas (?)",
+    "color": "Color",
+    "bestTimes": "Mejores tiempos...",
+    "exit": "Salir",
+    "helpTopics": "Temas de Ayuda",
+    "cookieSettings": "Configuración de cookies",
+    "about": "Acerca de Buscaminas",
+    "language": "Idioma"
+  },
+  "custom": {
+    "title": "Campo personalizado",
+    "height": "Alto:",
+    "width": "Ancho:",
+    "mines": "Minas:"
+  },
+  "buttons": {
+    "ok": "Aceptar",
+    "cancel": "Cancelar",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Usamos cookies de Google Analytics para ver cómo se usa el juego. ¿Quieres permitirlas?"
+  },
+  "about": {
+    "version": "Versión {{version}}",
+    "remake": "Una recreación fiel del juego clásico de Windows.",
+    "built": "Hecho con React y TypeScript: juega en minesweeper.is",
+    "source": "Código fuente en GitHub"
+  },
+  "help": {
+    "title": "Ayuda",
+    "howToPlay": "Cómo jugar",
+    "terms": "Condiciones de uso",
+    "privacy": "Política de privacidad",
+    "englishOnly": "Este texto solo está disponible en inglés."
+  },
+  "howToPlay": {
+    "intro": "Descubre todas las casillas que no tienen mina.",
+    "sections": [
+      {
+        "title": "Controles",
+        "items": [
+          {
+            "label": "Descubrir una casilla",
+            "text": "Haz clic izquierdo, o tócala en el móvil. El primer clic siempre es seguro."
+          },
+          {
+            "label": "Marcar una mina",
+            "text": "Haz clic derecho, o mantén pulsado en el móvil, para marcar una casilla que sabes que tiene mina y no abrirla por error. Con Marcas activado, repítelo para poner un ?."
+          },
+          {
+            "label": "Partida nueva",
+            "text": "Haz clic en la cara o pulsa F2."
+          }
+        ]
+      },
+      {
+        "title": "Cómo leer el tablero",
+        "items": [
+          {
+            "label": "Casilla vacía",
+            "text": "No la toca ninguna mina, así que el juego abre las casillas vecinas por ti."
+          },
+          {
+            "label": "Número (1–8)",
+            "text": "Cuántas minas tocan esa casilla, también en diagonal."
+          },
+          {
+            "label": "Ganar o perder",
+            "text": "Abre todas las casillas sin mina para ganar; no hace falta marcar las minas. Si haces clic en una mina, la partida termina."
+          }
+        ]
+      },
+      {
+        "title": "Lógica rápida y consejos",
+        "items": [
+          {
+            "label": "Cuenta las vecinas sin abrir",
+            "text": "Si un 1 solo tiene una casilla vecina sin abrir, ahí está la mina. Si un 2 ya toca dos minas que has encontrado, el resto de sus vecinas son seguras."
+          },
+          {
+            "label": "Avanza desde las zonas vacías",
+            "text": "Cuando se abra una zona, avanza por sus bordes, donde hay menos vecinas que controlar."
+          }
+        ]
+      }
+    ]
+  }
+}

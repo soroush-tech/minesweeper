@@ -1,15 +1,17 @@
 import { getI18n } from './index.ts'
-import de from './de-de.json'
-import en from './en-us.json'
+import { LOCALES, type Locale } from '../utils/getRoutePath.ts'
 
 const keys = (value: object, prefix = ''): string[] =>
   Object.entries(value).flatMap(([key, child]) =>
     typeof child === 'object' ? keys(child, `${prefix}${key}.`) : `${prefix}${key}`,
   )
 
+const texts = (locale: Locale) =>
+  keys(getI18n(locale).getResourceBundle(locale, 'translation') as object)
+
 describe('translations', () => {
-  it('has the same texts in every language', () => {
-    expect(keys(de)).toEqual(keys(en))
+  it.each(LOCALES)('has every text in %s', (locale) => {
+    expect(texts(locale)).toEqual(texts('en-us'))
   })
 
   it('keeps one instance per language', () => {

@@ -31,7 +31,8 @@
     "exit": "Beenden",
     "helpTopics": "Hilfethemen",
     "cookieSettings": "Cookie-Einstellungen",
-    "about": "Info über Minesweeper"
+    "about": "Info über Minesweeper",
+    "language": "Sprache"
   },
   "custom": {
     "title": "Benutzerdefiniertes Feld",
@@ -39,7 +40,12 @@
     "width": "Breite:",
     "mines": "Minen:"
   },
-  "buttons": { "ok": "OK", "cancel": "Abbrechen", "yes": "Ja", "no": "Nein" },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "yes": "Ja",
+    "no": "Nein"
+  },
   "cookies": {
     "title": "Cookies",
     "question": "Wir verwenden Cookies von Google Analytics, um zu sehen, wie das Spiel genutzt wird. Möchten Sie diese zulassen?"

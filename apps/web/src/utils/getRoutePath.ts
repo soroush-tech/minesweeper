@@ -1,4 +1,28 @@
-export const LOCALES = ['en-us', 'de-de'] as const
+export const LOCALES = [
+  'en-us',
+  'cs-cz',
+  'da-dk',
+  'nl-nl',
+  'fi-fi',
+  'fr-fr',
+  'de-de',
+  'el-gr',
+  'hu-hu',
+  'it-it',
+  'ja-jp',
+  'ko-kr',
+  'nb-no',
+  'pl-pl',
+  'pt-br',
+  'pt-pt',
+  'ru-ru',
+  'sk-sk',
+  'sl-si',
+  'es-es',
+  'sv-se',
+  'tr-tr',
+  'zh-cn',
+] as const
 export const HELP_PAGES = ['how-to-play', 'terms-and-conditions', 'privacy-policy'] as const
 
 export type Locale = (typeof LOCALES)[number]

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRoute } from '../../common/hooks/useRoute'
-import { LOCALES, type Locale } from '../../utils/getRoutePath'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { LanguageMenu } from './LanguageMenu'
 
 // Entries for a menu dropdown. These are visual only — `check` renders a
 // leading ✓, `shortcut` right-aligns a hint, and a null entry is a separator.
@@ -27,11 +27,11 @@ const gameMenuEntries: MenuEntry[] = [
   null,
   { label: 'Best Times...', key: 'bestTimes' },
   null,
+  // Opens the list of languages.
+  { label: 'Language', key: 'language' },
+  null,
   { label: 'Exit', key: 'exit' },
 ]
-
-// Each language is listed under its own name.
-const languageNames: Record<Locale, string> = { 'en-us': 'English', 'de-de': 'Deutsch' }
 
 const helpMenuEntries: MenuEntry[] = [
   { label: 'Help Topics', key: 'helpTopics' },
@@ -113,6 +113,15 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
           {entries.map((entry, index) =>
             entry === null ? (
               <div key={`separator-${index}`} className="menuSeparator" />
+            ) : entry.label === 'Language' ? (
+              <LanguageMenu
+                key={entry.label}
+                locale={locale}
+                onSelect={(other) => {
+                  setOpenMenu(null)
+                  navigate(page, other)
+                }}
+              />
             ) : (
               <div
                 key={entry.label}
@@ -125,27 +134,6 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
                 <span className="menuShortcut">{entry.shortcut ?? ''}</span>
               </div>
             ),
-          )}
-          {menu === 'help' && (
-            <>
-              <div className="menuSeparator" />
-              {LOCALES.map((other) => (
-                <div
-                  key={other}
-                  className="menuDropdownItem"
-                  role="menuitemradio"
-                  aria-checked={other === locale}
-                  onClick={() => {
-                    setOpenMenu(null)
-                    navigate(page, other)
-                  }}
-                >
-                  <span className="menuCheck">{other === locale ? '✓' : ''}</span>
-                  <span className="menuLabel">{languageNames[other]}</span>
-                  <span className="menuShortcut" />
-                </div>
-              ))}
-            </>
           )}
         </div>
       )}
