@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { renderWithProvider } from '../../renderWithProvider'
 import { Cell } from './Cell'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useGameStore } from '../../common/store/useGameStore'
 import { type Cell as CellT } from '../../utils/generateMinesweeperGrid'
 
 const renderCell = (cell: CellT, isGameOver = false) =>
@@ -75,5 +76,17 @@ describe('Cell', () => {
     const { container } = renderCell([0, false, false], true)
     fireEvent.contextMenu(container.querySelector('.cell')!)
     expect(screen.queryByAltText('flag')).not.toBeInTheDocument()
+  })
+
+  it('counts clicks while the game is running, not after it is over', () => {
+    useGameStore.setState({ clicks: 0 })
+    const running = renderCell([0, false, false])
+    fireEvent.click(running.container.querySelector('.cell')!)
+    expect(useGameStore.getState().clicks).toBe(1)
+    running.unmount()
+
+    const over = renderCell([0, false, false], true)
+    fireEvent.click(over.container.querySelector('.cell')!)
+    expect(useGameStore.getState().clicks).toBe(1)
   })
 })

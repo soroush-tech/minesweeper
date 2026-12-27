@@ -2,7 +2,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { writeSitemap } from './sitemap'
+import { sitemap, writeSitemap } from './sitemap'
 
 describe('writeSitemap', () => {
   it('lists only pages that are their own canonical address', () => {
@@ -26,5 +26,21 @@ describe('writeSitemap', () => {
       '<loc>https://minesweeper.is/en-us/how-to-play/</loc>',
     ])
     rmSync(dir, { recursive: true })
+  })
+
+  it('writes the sitemap of the client build once the build is done', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'sitemap-'))
+    mkdirSync(join(root, 'build/client'), { recursive: true })
+    const plugin = sitemap() as unknown as {
+      configResolved: (config: { root: string }) => void
+      buildApp: { order: string; handler: () => Promise<void> }
+    }
+
+    plugin.configResolved({ root })
+    await plugin.buildApp.handler()
+
+    expect(plugin.buildApp.order).toBe('post')
+    expect(readFileSync(join(root, 'build/client/sitemap.xml'), 'utf8')).toContain('<urlset')
+    rmSync(root, { recursive: true })
   })
 })

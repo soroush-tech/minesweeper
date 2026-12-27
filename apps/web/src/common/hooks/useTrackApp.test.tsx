@@ -8,6 +8,15 @@ import { useFocusStore } from '../store/useFocusStore.ts'
 import { useGameStore } from '../store/useGameStore.ts'
 
 vi.mock('../../utils/trackEvent.ts', () => ({ trackEvent: vi.fn() }))
+// Keeps the callback, so a test decides when a measurement arrives.
+const vitals = vi.hoisted(() => ({ report: (() => {}) as (metric: object) => void }))
+vi.mock('web-vitals', () => ({
+  onCLS: vi.fn(),
+  onINP: vi.fn(),
+  onLCP: (report: (metric: object) => void) => {
+    vitals.report = report
+  },
+}))
 
 const names = () => vi.mocked(trackEvent).mock.calls.map(([name]) => name)
 const leavePage = () => window.dispatchEvent(new Event('pagehide'))
@@ -85,5 +94,27 @@ describe('useTrackApp', () => {
     leavePage()
 
     expect(trackEvent).not.toHaveBeenCalled()
+  })
+
+  it('reports page speed measurements', () => {
+    mount()
+
+    vitals.report({ name: 'LCP', id: 'v1', value: 1200, delta: 1200 })
+
+    expect(trackEvent).toHaveBeenCalledWith('LCP', {
+      value: 1200,
+      metric_id: 'v1',
+      metric_value: 1200,
+      metric_delta: 1200,
+    })
+  })
+
+  it('ignores focus changes that do not open or close the window', () => {
+    mount()
+
+    act(() => useFocusStore.setState({ ...useFocusStore.getState() }))
+
+    expect(names()).not.toContain('window_closed')
+    expect(names()).not.toContain('window_reopened')
   })
 })
