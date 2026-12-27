@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Mijnenveger online - Speel de klassieker",
+      "description": "Speel Mijnenveger gratis online. De klassieke Windows-puzzel in retrostijl: Beginner, Gevorderd, Expert of een eigen grootte."
+    },
+    "how-to-play": {
+      "title": "Hoe speel je Mijnenveger - Regels en bediening",
+      "description": "Leer Mijnenveger spelen: open vakjes, markeer mijnen, lees de getallen en begin een nieuw spel."
+    },
+    "terms-and-conditions": {
+      "title": "Gebruiksvoorwaarden - Mijnenveger online",
+      "description": "De voorwaarden om Mijnenveger te spelen op minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Privacybeleid - Mijnenveger online",
+      "description": "Wat minesweeper.is opslaat en verzamelt, en hoe je je keuze wijzigt."
+    }
+  },
+  "menu": {
+    "game": "Spel",
+    "help": "Help",
+    "new": "Nieuw",
+    "beginner": "Beginner",
+    "intermediate": "Gevorderd",
+    "expert": "Expert",
+    "custom": "Aangepast...",
+    "marks": "Vraagtekens (?)",
+    "color": "Kleur",
+    "bestTimes": "Beste tijden...",
+    "exit": "Afsluiten",
+    "helpTopics": "Help-onderwerpen",
+    "cookieSettings": "Cookie-instellingen",
+    "about": "Info over Mijnenveger",
+    "language": "Taal"
+  },
+  "custom": {
+    "title": "Aangepast veld",
+    "height": "Hoogte:",
+    "width": "Breedte:",
+    "mines": "Mijnen:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Annuleren",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "We gebruiken cookies van Google Analytics om te zien hoe het spel wordt gebruikt. Wil je ze toestaan?"
+  },
+  "about": {
+    "version": "Versie {{version}}",
+    "remake": "Een getrouwe remake van het klassieke Windows-spel.",
+    "built": "Gemaakt met React en TypeScript: speel op minesweeper.is",
+    "source": "Broncode op GitHub"
+  },
+  "help": {
+    "title": "Help",
+    "howToPlay": "Speluitleg",
+    "terms": "Gebruiksvoorwaarden",
+    "privacy": "Privacybeleid",
+    "englishOnly": "Deze tekst is alleen in het Engels beschikbaar."
+  },
+  "howToPlay": {
+    "intro": "Open alle vakjes waaronder geen mijn ligt.",
+    "sections": [
+      {
+        "title": "Bediening",
+        "items": [
+          {
+            "label": "Een vakje openen",
+            "text": "Klik met links, of tik erop op je telefoon. Je eerste klik is altijd veilig."
+          },
+          {
+            "label": "Een mijn markeren",
+            "text": "Klik met rechts, of houd ingedrukt op je telefoon, om een vakje met een mijn te markeren zodat je het niet per ongeluk opent. Met Vraagtekens aan geeft nog een keer een ?."
+          },
+          {
+            "label": "Nieuw spel",
+            "text": "Klik op het gezichtje of druk op F2."
+          }
+        ]
+      },
+      {
+        "title": "Het bord lezen",
+        "items": [
+          {
+            "label": "Leeg vakje",
+            "text": "Er grenst geen mijn aan, dus het spel opent de vakjes eromheen voor je."
+          },
+          {
+            "label": "Getal (1–8)",
+            "text": "Zoveel mijnen grenzen aan dat vakje, ook schuin."
+          },
+          {
+            "label": "Winnen of verliezen",
+            "text": "Open alle vakjes zonder mijn om te winnen; de mijnen markeren hoeft niet. Klik je op een mijn, dan is het spel voorbij."
+          }
+        ]
+      },
+      {
+        "title": "Snelle logica en tips",
+        "items": [
+          {
+            "label": "Tel de gesloten buren",
+            "text": "Heeft een 1 maar één gesloten buurvakje, dan ligt daar de mijn. Grenst een 2 al aan twee gevonden mijnen, dan zijn de andere buren veilig."
+          },
+          {
+            "label": "Werk vanuit de lege stukken",
+            "text": "Gaat er een stuk open, werk dan langs de randen, waar je op minder buren hoeft te letten."
+          }
+        ]
+      }
+    ]
+  }
+}

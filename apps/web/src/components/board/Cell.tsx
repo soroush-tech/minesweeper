@@ -2,6 +2,7 @@ import { useCallback, useState, FC, ReactNode, TouchEventHandler } from 'react'
 import { useBoardMutation } from '../../common/hooks/useBoardMutation'
 import { type Cell as CellT } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useGameStore } from '../../common/store/useGameStore'
 import flagIcon from '../../assets/flag.svg'
 import mineIcon from '../../assets/mine.svg'
 import questionMarkIcon from '../../assets/question-mark.svg'
@@ -30,11 +31,12 @@ export const Cell: FC<CellProps> = ({
     if (isRevealed || flagState === 'flag') {
       return
     }
+    if (!isGameOver) useGameStore.getState().countClick()
     mutate({
       position: [position.x, position.y],
       actions: [true, false],
     })
-  }, [isRevealed, flagState, position, mutate])
+  }, [isRevealed, isGameOver, flagState, position, mutate])
 
   const toggleFlag = useCallback(() => {
     if (isRevealed || isGameOver) {

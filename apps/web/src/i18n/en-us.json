@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minesweeper Online - Play Classic",
+      "description": "Play Minesweeper online for free. The classic Windows puzzle game with a retro look: Beginner, Intermediate, Expert or a custom size."
+    },
+    "how-to-play": {
+      "title": "How to Play Minesweeper - Rules and Controls",
+      "description": "Learn how to play Minesweeper: reveal cells, flag mines, read the numbers and start a new game."
+    },
+    "terms-and-conditions": {
+      "title": "Terms of Use - Minesweeper Online",
+      "description": "The terms for playing Minesweeper on minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy - Minesweeper Online",
+      "description": "What minesweeper.is stores and collects, and how to change your choice."
+    }
+  },
+  "menu": {
+    "game": "Game",
+    "help": "Help",
+    "new": "New",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "expert": "Expert",
+    "custom": "Custom...",
+    "marks": "Marks (?)",
+    "color": "Color",
+    "bestTimes": "Best Times...",
+    "exit": "Exit",
+    "helpTopics": "Help Topics",
+    "cookieSettings": "Cookie Settings",
+    "about": "About Minesweeper",
+    "language": "Language"
+  },
+  "custom": {
+    "title": "Custom Field",
+    "height": "Height:",
+    "width": "Width:",
+    "mines": "Mines:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "We use Google Analytics cookies to see how the game is used. Do you want to allow them?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "A faithful remake of the classic Windows game.",
+    "built": "Built with React & TypeScript — play at minesweeper.is",
+    "source": "Source code on GitHub"
+  },
+  "help": {
+    "title": "Help",
+    "howToPlay": "How to play",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "englishOnly": ""
+  },
+  "howToPlay": {
+    "intro": "Clear every square that isn't a mine.",
+    "sections": [
+      {
+        "title": "Controls",
+        "items": [
+          {
+            "label": "Reveal a square",
+            "text": "Left-click it, or tap it on mobile. Your first click is always safe."
+          },
+          {
+            "label": "Flag a mine",
+            "text": "Right-click, or tap and hold on mobile, to mark a square you know has a mine so you don't accidentally open it. With Marks on, do it again for a ?."
+          },
+          {
+            "label": "New game",
+            "text": "Click the face or press F2."
+          }
+        ]
+      },
+      {
+        "title": "How to read the board",
+        "items": [
+          {
+            "label": "Blank square",
+            "text": "No mines touch it, so the game opens the neighboring squares for you."
+          },
+          {
+            "label": "Number (1–8)",
+            "text": "How many mines touch that square, including diagonally."
+          },
+          {
+            "label": "Win or lose",
+            "text": "Open every square without a mine to win; you don't have to flag the mines. Clicking a mine ends the game."
+          }
+        ]
+      },
+      {
+        "title": "Quick logic and tips",
+        "items": [
+          {
+            "label": "Count the unopened neighbors",
+            "text": "If a 1 has only one unopened square next to it, that square is a mine. If a 2 already touches two mines you have found, its other neighbors are safe."
+          },
+          {
+            "label": "Work from the blank areas",
+            "text": "Once a patch opens up, work outward along its edges, where there are fewer neighbors to track."
+          }
+        ]
+      }
+    ]
+  }
+}

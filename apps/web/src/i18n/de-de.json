@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minesweeper Online - Klassisch spielen",
+      "description": "Minesweeper kostenlos online spielen. Das klassische Windows-Puzzlespiel im Retro-Look: Anfänger, Fortgeschritten, Profi oder eigene Größe."
+    },
+    "how-to-play": {
+      "title": "Minesweeper Anleitung - Regeln und Steuerung",
+      "description": "So spielt man Minesweeper: Felder aufdecken, Minen markieren, Zahlen lesen und ein neues Spiel starten."
+    },
+    "terms-and-conditions": {
+      "title": "Nutzungsbedingungen - Minesweeper Online",
+      "description": "Die Bedingungen für das Spielen von Minesweeper auf minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Datenschutzerklärung - Minesweeper Online",
+      "description": "Was minesweeper.is speichert und erfasst und wie Sie Ihre Wahl ändern."
+    }
+  },
+  "menu": {
+    "game": "Spiel",
+    "help": "Hilfe",
+    "new": "Neu",
+    "beginner": "Anfänger",
+    "intermediate": "Fortgeschritten",
+    "expert": "Profi",
+    "custom": "Benutzerdefiniert...",
+    "marks": "Merker (?)",
+    "color": "Farbe",
+    "bestTimes": "Bestzeiten...",
+    "exit": "Beenden",
+    "helpTopics": "Hilfethemen",
+    "cookieSettings": "Cookie-Einstellungen",
+    "about": "Info über Minesweeper",
+    "language": "Sprache"
+  },
+  "custom": {
+    "title": "Benutzerdefiniertes Feld",
+    "height": "Höhe:",
+    "width": "Breite:",
+    "mines": "Minen:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Wir verwenden Cookies von Google Analytics, um zu sehen, wie das Spiel genutzt wird. Möchten Sie diese zulassen?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "Eine originalgetreue Neuauflage des klassischen Windows-Spiels.",
+    "built": "Erstellt mit React & TypeScript — spielen auf minesweeper.is",
+    "source": "Quellcode auf GitHub"
+  },
+  "help": {
+    "title": "Hilfe",
+    "howToPlay": "Spielanleitung",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "englishOnly": "Dieser Text ist nur auf Englisch verfügbar."
+  },
+  "howToPlay": {
+    "intro": "Decken Sie alle Felder auf, unter denen keine Mine liegt.",
+    "sections": [
+      {
+        "title": "Steuerung",
+        "items": [
+          {
+            "label": "Feld aufdecken",
+            "text": "Linksklick, auf dem Handy antippen. Der erste Klick ist immer sicher."
+          },
+          {
+            "label": "Mine markieren",
+            "text": "Rechtsklick, auf dem Handy gedrückt halten, um ein Feld mit einer Mine zu markieren, damit Sie es nicht versehentlich öffnen. Ist Merker aktiviert, ergibt ein weiteres Mal ein ?."
+          },
+          {
+            "label": "Neues Spiel",
+            "text": "Auf das Gesicht klicken oder F2 drücken."
+          }
+        ]
+      },
+      {
+        "title": "Das Spielfeld lesen",
+        "items": [
+          {
+            "label": "Leeres Feld",
+            "text": "Es grenzt an keine Mine, deshalb öffnet das Spiel die Nachbarfelder selbst."
+          },
+          {
+            "label": "Zahl (1–8)",
+            "text": "So viele Minen grenzen an dieses Feld, auch diagonal."
+          },
+          {
+            "label": "Gewinnen oder verlieren",
+            "text": "Wer alle Felder ohne Mine aufdeckt, gewinnt; die Minen müssen nicht markiert sein. Ein Klick auf eine Mine beendet das Spiel."
+          }
+        ]
+      },
+      {
+        "title": "Logik und Tipps",
+        "items": [
+          {
+            "label": "Unaufgedeckte Nachbarn zählen",
+            "text": "Hat eine 1 nur ein unaufgedecktes Nachbarfeld, liegt dort die Mine. Grenzt eine 2 schon an zwei gefundene Minen, sind ihre anderen Nachbarn sicher."
+          },
+          {
+            "label": "Von den freien Flächen aus",
+            "text": "Ist eine Fläche offen, arbeiten Sie sich an ihrem Rand entlang vor, wo es weniger Nachbarn zu beachten gibt."
+          }
+        ]
+      }
+    ]
+  }
+}

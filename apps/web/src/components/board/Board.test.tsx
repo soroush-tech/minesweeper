@@ -8,6 +8,7 @@ import { server } from '../../service/mocks/server'
 import { useFlagStore } from '../../common/store/useFlagStore'
 import { useGameStore } from '../../common/store/useGameStore'
 import { useFocusStore } from '../../common/store/useFocusStore'
+import { useConsentStore } from '../../common/store/useConsentStore'
 import { type Board as BoardT } from '../../utils/generateMinesweeperGrid'
 
 const makeBoard = (id: string, overrides: Partial<BoardT> = {}): BoardT => ({
@@ -89,10 +90,10 @@ describe('Board', () => {
 
   it('opens the Help Topics window from the Help menu', () => {
     render(renderWithProvider(MineSweeper))
-    expect(screen.queryByText(/Left-click a cell/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Left-click it/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByText('Help'))
     fireEvent.click(screen.getByText('Help Topics'))
-    expect(screen.getByText(/Left-click a cell/)).toBeInTheDocument()
+    expect(screen.getByText(/Left-click it/)).toBeInTheDocument()
   })
 
   it('opens the About window from the Help menu', () => {
@@ -190,5 +191,37 @@ describe('Board', () => {
 
     expect(screen.queryByText('Game')).not.toBeInTheDocument()
     expect(useFocusStore.getState().open).toBe(false)
+  })
+
+  it('closes the help page along with the game window', () => {
+    render(renderWithProvider(MineSweeper))
+    fireEvent.click(screen.getByText('Help'))
+    fireEvent.click(screen.getByText('Help Topics'))
+
+    fireEvent.click(screen.getAllByAltText('close')[0])
+
+    expect(screen.queryByText(/Left-click it/)).not.toBeInTheDocument()
+  })
+
+  it('closes the help page from its own title bar', () => {
+    render(renderWithProvider(MineSweeper))
+    fireEvent.click(screen.getByText('Help'))
+    fireEvent.click(screen.getByText('Help Topics'))
+
+    fireEvent.click(screen.getAllByAltText('close')[1])
+
+    expect(screen.queryByText(/Left-click it/)).not.toBeInTheDocument()
+    expect(screen.getByText('Game')).toBeInTheDocument()
+  })
+
+  it('closes Cookie Settings once answered', () => {
+    useConsentStore.setState({ consent: 'granted' })
+    render(renderWithProvider(MineSweeper))
+    fireEvent.click(screen.getByText('Help'))
+    fireEvent.click(screen.getByText('Cookie Settings'))
+
+    fireEvent.click(screen.getByText('No'))
+
+    expect(screen.queryByText('No')).not.toBeInTheDocument()
   })
 })

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useHydrated } from 'vike-react/useHydrated'
 import './taskbar.css'
 import { selectGameFocused, useFocusStore } from '../../common/store/useFocusStore'
 import windowIcon from '../../assets/window-icon.svg'
@@ -17,6 +18,9 @@ export const Taskbar = () => {
     return () => clearInterval(intervalId)
   }, [])
 
+  // The clock is the visitor's, so the pre-built page leaves it out.
+  const hydrated = useHydrated()
+
   const open = useFocusStore((state) => state.open)
   const focused = useFocusStore(selectGameFocused)
   const setActive = useFocusStore((state) => state.setActive)
@@ -32,7 +36,7 @@ export const Taskbar = () => {
       <span className="tray">
         <img src={speakerIcon} alt="" />
         <img src={monitorIcon} alt="" />
-        <time className="taskbarLabel">{time}</time>
+        <time className="taskbarLabel">{hydrated && time}</time>
       </span>
     </footer>
   )

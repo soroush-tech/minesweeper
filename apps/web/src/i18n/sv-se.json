@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minröj online - Spela klassikern",
+      "description": "Spela Minröj gratis online. Det klassiska Windows-pusslet i retrostil: Nybörjare, Medel, Expert eller egen storlek."
+    },
+    "how-to-play": {
+      "title": "Så spelar du Minröj - Regler och styrning",
+      "description": "Lär dig spela Minröj: öppna rutor, markera minor, läs siffrorna och starta ett nytt spel."
+    },
+    "terms-and-conditions": {
+      "title": "Användarvillkor - Minröj online",
+      "description": "Villkoren för att spela Minröj på minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Integritetspolicy - Minröj online",
+      "description": "Vad minesweeper.is sparar och samlar in och hur du ändrar ditt val."
+    }
+  },
+  "menu": {
+    "game": "Spel",
+    "help": "Hjälp",
+    "new": "Nytt",
+    "beginner": "Nybörjare",
+    "intermediate": "Medel",
+    "expert": "Expert",
+    "custom": "Anpassat...",
+    "marks": "Frågetecken (?)",
+    "color": "Färg",
+    "bestTimes": "Bästa tider...",
+    "exit": "Avsluta",
+    "helpTopics": "Hjälpavsnitt",
+    "cookieSettings": "Cookieinställningar",
+    "about": "Om Minröj",
+    "language": "Språk"
+  },
+  "custom": {
+    "title": "Anpassat fält",
+    "height": "Höjd:",
+    "width": "Bredd:",
+    "mines": "Minor:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Avbryt",
+    "yes": "Ja",
+    "no": "Nej"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Vi använder cookies från Google Analytics för att se hur spelet används. Vill du tillåta dem?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "En trogen nyversion av det klassiska Windows-spelet.",
+    "built": "Byggt med React och TypeScript: spela på minesweeper.is",
+    "source": "Källkod på GitHub"
+  },
+  "help": {
+    "title": "Hjälp",
+    "howToPlay": "Så spelar du",
+    "terms": "Användarvillkor",
+    "privacy": "Integritetspolicy",
+    "englishOnly": "Den här texten finns bara på engelska."
+  },
+  "howToPlay": {
+    "intro": "Öppna alla rutor som inte döljer en mina.",
+    "sections": [
+      {
+        "title": "Styrning",
+        "items": [
+          {
+            "label": "Öppna en ruta",
+            "text": "Vänsterklicka, eller tryck på rutan i mobilen. Ditt första klick är alltid säkert."
+          },
+          {
+            "label": "Markera en mina",
+            "text": "Högerklicka, eller håll fingret nere i mobilen, för att markera en ruta med en mina så att du inte öppnar den av misstag. Med Frågetecken på ger ett klick till ett ?."
+          },
+          {
+            "label": "Nytt spel",
+            "text": "Klicka på ansiktet eller tryck på F2."
+          }
+        ]
+      },
+      {
+        "title": "Så läser du spelplanen",
+        "items": [
+          {
+            "label": "Tom ruta",
+            "text": "Ingen mina rör vid den, så spelet öppnar grannrutorna åt dig."
+          },
+          {
+            "label": "Siffra (1–8)",
+            "text": "Hur många minor som rör vid rutan, även diagonalt."
+          },
+          {
+            "label": "Vinst och förlust",
+            "text": "Öppna alla rutor utan mina för att vinna; minorna behöver inte markeras. Klickar du på en mina är spelet slut."
+          }
+        ]
+      },
+      {
+        "title": "Snabb logik och tips",
+        "items": [
+          {
+            "label": "Räkna oöppnade grannar",
+            "text": "Har en etta bara en oöppnad grannruta ligger minan där. Rör en tvåa redan vid två minor du hittat är övriga grannar säkra."
+          },
+          {
+            "label": "Utgå från de tomma ytorna",
+            "text": "När en yta öppnas, arbeta längs kanterna, där det finns färre grannar att hålla reda på."
+          }
+        ]
+      }
+    ]
+  }
+}

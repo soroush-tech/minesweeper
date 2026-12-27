@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useHydrated } from 'vike-react/useHydrated'
 import './minesweeper.css'
 import windowIcon from '../../assets/window-icon.svg'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
 import { useGameStore } from '../../common/store/useGameStore'
+import { useRoute } from '../../common/hooks/useRoute'
 import { selectGameFocused, useFocusStore } from '../../common/store/useFocusStore'
 import { Window } from '../../common/components/Window'
 import { WindowBar } from './WindowBar'
@@ -23,6 +25,8 @@ const presets: Record<string, Options> = {
 
 export const MineSweeper = () => {
   const queryClient = useQueryClient()
+  // Saved games and answers exist only in the browser, so the pre-built page leaves them out.
+  const hydrated = useHydrated()
   const color = useFlagStore((state) => state.color)
   const focused = useFocusStore(selectGameFocused)
   const open = useFocusStore((state) => state.open)
@@ -33,7 +37,8 @@ export const MineSweeper = () => {
   const saveGame = useGameStore((state) => state.startGame)
   const [generation, setGeneration] = useState(0)
   const [customOpen, setCustomOpen] = useState(false)
-  const [helpOpen, setHelpOpen] = useState(false)
+  // Help is a page of its own, with an address.
+  const { page, navigate } = useRoute()
   const [aboutOpen, setAboutOpen] = useState(false)
   const [cookiesOpen, setCookiesOpen] = useState(false)
 
@@ -75,7 +80,7 @@ export const MineSweeper = () => {
       return
     }
     if (label === 'Help Topics') {
-      setHelpOpen(true)
+      navigate('how-to-play')
       return
     }
     if (label === 'Cookie Settings') {
@@ -91,7 +96,7 @@ export const MineSweeper = () => {
 
   const handleClose = () => {
     setCustomOpen(false)
-    setHelpOpen(false)
+    if (page) navigate(null)
     setAboutOpen(false)
     // So that reopening after a finished game asks for a fresh board.
     queryClient.removeQueries({ queryKey: ['board', 'new'] })
@@ -106,17 +111,17 @@ export const MineSweeper = () => {
   return (
     <div className={`minesweeper${color ? '' : ' grayscale'}${focused ? '' : ' blurred'}`}>
       {open && (
-        <Window title="Minesweeper" icon={windowIcon} onClose={handleClose}>
+        <Window title="Minesweeper" icon={windowIcon} onClose={handleClose} heading={!page}>
           <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
-          <Board key={generation} options={options} />
+          {hydrated && <Board key={generation} options={options} />}
         </Window>
       )}
       {customOpen && (
         <CustomField initial={custom} onSubmit={applyCustom} onClose={() => setCustomOpen(false)} />
       )}
-      {helpOpen && <HelpWindow onClose={() => setHelpOpen(false)} />}
+      {page && <HelpWindow onClose={() => navigate(null)} />}
       {aboutOpen && <AboutWindow onClose={() => setAboutOpen(false)} />}
-      <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />
+      {hydrated && <CookieConsent open={cookiesOpen} onClose={() => setCookiesOpen(false)} />}
     </div>
   )
 }

@@ -12,6 +12,9 @@ interface GameStore {
   // A won or lost board, which is not restored again.
   finishedBoardId: string | null
   markFinished: (boardId: string) => void
+  // Cells clicked on the current board.
+  clicks: number
+  countClick: () => void
   // Time the running game spent with the page closed, and when the timer was last alive.
   pausedMs: number
   lastSeen: number | null
@@ -33,6 +36,8 @@ export const useGameStore = create<GameStore>()(
       custom: { rows: 8, cells: 8, mines: 10 },
       finishedBoardId: null,
       markFinished: (finishedBoardId) => set({ finishedBoardId }),
+      clicks: 0,
+      countClick: () => set(({ clicks }) => ({ clicks: clicks + 1 })),
       pausedMs: 0,
       lastSeen: null,
       resumeClock: () =>
@@ -44,13 +49,14 @@ export const useGameStore = create<GameStore>()(
       stopClock: () => set({ lastSeen: null }),
       setBoardId: (boardId) =>
         set((state) =>
-          state.boardId === boardId ? state : { boardId, pausedMs: 0, lastSeen: null },
+          state.boardId === boardId ? state : { boardId, clicks: 0, pausedMs: 0, lastSeen: null },
         ),
       startGame: (difficulty, options) =>
         set({
           difficulty,
           options,
           boardId: 'new',
+          clicks: 0,
           pausedMs: 0,
           lastSeen: null,
           ...(difficulty === 'Custom...' && { custom: options }),

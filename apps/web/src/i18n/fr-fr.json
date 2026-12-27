@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Démineur en ligne - Jouez au classique",
+      "description": "Jouez gratuitement au Démineur en ligne. Le casse-tête classique de Windows au look rétro : Débutant, Intermédiaire, Expert ou taille personnalisée."
+    },
+    "how-to-play": {
+      "title": "Comment jouer au Démineur - Règles et commandes",
+      "description": "Apprenez à jouer au Démineur : dévoilez les cases, signalez les mines, lisez les chiffres et lancez une nouvelle partie."
+    },
+    "terms-and-conditions": {
+      "title": "Conditions d'utilisation - Démineur en ligne",
+      "description": "Les conditions pour jouer au Démineur sur minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Politique de confidentialité - Démineur en ligne",
+      "description": "Ce que minesweeper.is enregistre et collecte, et comment changer votre choix."
+    }
+  },
+  "menu": {
+    "game": "Partie",
+    "help": "Aide",
+    "new": "Nouvelle",
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "expert": "Expert",
+    "custom": "Personnaliser...",
+    "marks": "Marques (?)",
+    "color": "Couleur",
+    "bestTimes": "Meilleurs temps...",
+    "exit": "Quitter",
+    "helpTopics": "Rubriques d'aide",
+    "cookieSettings": "Paramètres des cookies",
+    "about": "À propos du Démineur",
+    "language": "Langue"
+  },
+  "custom": {
+    "title": "Terrain personnalisé",
+    "height": "Hauteur :",
+    "width": "Largeur :",
+    "mines": "Mines :"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Annuler",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Nous utilisons les cookies de Google Analytics pour voir comment le jeu est utilisé. Voulez-vous les autoriser ?"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "remake": "Une reproduction fidèle du jeu classique de Windows.",
+    "built": "Créé avec React et TypeScript : jouez sur minesweeper.is",
+    "source": "Code source sur GitHub"
+  },
+  "help": {
+    "title": "Aide",
+    "howToPlay": "Comment jouer",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "englishOnly": "Ce texte n'est disponible qu'en anglais."
+  },
+  "howToPlay": {
+    "intro": "Dévoilez toutes les cases qui ne cachent pas de mine.",
+    "sections": [
+      {
+        "title": "Commandes",
+        "items": [
+          {
+            "label": "Dévoiler une case",
+            "text": "Cliquez dessus avec le bouton gauche, ou touchez-la sur mobile. Le premier clic est toujours sans danger."
+          },
+          {
+            "label": "Signaler une mine",
+            "text": "Faites un clic droit, ou appuyez longuement sur mobile, pour marquer une case que vous savez minée et ne pas l'ouvrir par erreur. Avec Marques activé, recommencez pour obtenir un ?."
+          },
+          {
+            "label": "Nouvelle partie",
+            "text": "Cliquez sur le visage ou appuyez sur F2."
+          }
+        ]
+      },
+      {
+        "title": "Lire la grille",
+        "items": [
+          {
+            "label": "Case vide",
+            "text": "Aucune mine ne la touche : le jeu ouvre alors les cases voisines pour vous."
+          },
+          {
+            "label": "Chiffre (1–8)",
+            "text": "Le nombre de mines qui touchent cette case, diagonales comprises."
+          },
+          {
+            "label": "Gagner ou perdre",
+            "text": "Ouvrez toutes les cases sans mine pour gagner ; il n'est pas nécessaire de signaler les mines. Cliquer sur une mine met fin à la partie."
+          }
+        ]
+      },
+      {
+        "title": "Logique et astuces",
+        "items": [
+          {
+            "label": "Comptez les voisines fermées",
+            "text": "Si un 1 n'a qu'une case voisine fermée, c'est là que se trouve la mine. Si un 2 touche déjà deux mines trouvées, ses autres voisines sont sûres."
+          },
+          {
+            "label": "Partez des zones vides",
+            "text": "Quand une zone s'ouvre, progressez le long de ses bords, où il y a moins de voisines à surveiller."
+          }
+        ]
+      }
+    ]
+  }
+}

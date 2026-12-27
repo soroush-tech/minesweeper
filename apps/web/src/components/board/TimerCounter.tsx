@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Display } from '../../common/components/Display'
-import { calculateTimeDifferenceInSeconds } from '../../utils/calculateTimeDifferenceInSeconds.js'
+import { getGameSeconds } from '../../utils/getGameSeconds'
 import { useEffect, useState } from 'react'
 import { useGameStore } from '../../common/store/useGameStore'
 
@@ -45,13 +45,7 @@ export const TimerCounter: FC<TimerCounter> = ({ start, end }) => {
   const reference = end ?? new Date(now).toISOString()
   // `now` can lag behind `start` until the first interval tick, so clamp to
   // avoid rendering a negative elapsed time.
-  const timeDifference =
-    start == null
-      ? 0
-      : Math.max(
-          0,
-          Math.round(calculateTimeDifferenceInSeconds(start, reference) - pausedMs / 1000),
-        )
+  const timeDifference = start == null ? 0 : getGameSeconds(start, reference, pausedMs)
 
   return (
     <div className="minesCounter">

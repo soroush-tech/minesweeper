@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Miinaharava netissä - Pelaa klassikkoa",
+      "description": "Pelaa Miinaharavaa ilmaiseksi netissä. Klassinen Windows-pulmapeli retroilmeellä: Aloittelija, Keskitaso, Ekspertti tai oma koko."
+    },
+    "how-to-play": {
+      "title": "Näin pelaat Miinaharavaa - Säännöt ja ohjaus",
+      "description": "Opi pelaamaan Miinaharavaa: avaa ruutuja, merkitse miinoja, lue numeroita ja aloita uusi peli."
+    },
+    "terms-and-conditions": {
+      "title": "Käyttöehdot - Miinaharava netissä",
+      "description": "Ehdot Miinaharavan pelaamiseen osoitteessa minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Tietosuojakäytäntö - Miinaharava netissä",
+      "description": "Mitä minesweeper.is tallentaa ja kerää ja miten muutat valintaasi."
+    }
+  },
+  "menu": {
+    "game": "Peli",
+    "help": "Ohje",
+    "new": "Uusi",
+    "beginner": "Aloittelija",
+    "intermediate": "Keskitaso",
+    "expert": "Ekspertti",
+    "custom": "Mukautettu...",
+    "marks": "Merkit (?)",
+    "color": "Värit",
+    "bestTimes": "Parhaat ajat...",
+    "exit": "Lopeta",
+    "helpTopics": "Ohjeen aiheet",
+    "cookieSettings": "Evästeasetukset",
+    "about": "Tietoja: Miinaharava",
+    "language": "Kieli"
+  },
+  "custom": {
+    "title": "Mukautettu kenttä",
+    "height": "Korkeus:",
+    "width": "Leveys:",
+    "mines": "Miinat:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Peruuta",
+    "yes": "Kyllä",
+    "no": "Ei"
+  },
+  "cookies": {
+    "title": "Evästeet",
+    "question": "Käytämme Google Analyticsin evästeitä nähdäksemme, miten peliä käytetään. Sallitko ne?"
+  },
+  "about": {
+    "version": "Versio {{version}}",
+    "remake": "Uskollinen uusintaversio klassisesta Windows-pelistä.",
+    "built": "Tehty Reactilla ja TypeScriptillä: pelaa osoitteessa minesweeper.is",
+    "source": "Lähdekoodi GitHubissa"
+  },
+  "help": {
+    "title": "Ohje",
+    "howToPlay": "Pelin ohjeet",
+    "terms": "Käyttöehdot",
+    "privacy": "Tietosuojakäytäntö",
+    "englishOnly": "Tämä teksti on saatavilla vain englanniksi."
+  },
+  "howToPlay": {
+    "intro": "Avaa kaikki ruudut, joissa ei ole miinaa.",
+    "sections": [
+      {
+        "title": "Ohjaus",
+        "items": [
+          {
+            "label": "Ruudun avaaminen",
+            "text": "Napsauta vasemmalla painikkeella tai napauta ruutua puhelimessa. Ensimmäinen napsautus on aina turvallinen."
+          },
+          {
+            "label": "Miinan merkitseminen",
+            "text": "Napsauta oikealla painikkeella tai pidä sormea ruudulla puhelimessa, niin merkitset miinaruudun etkä avaa sitä vahingossa. Kun Merkit on käytössä, uusi painallus antaa ?-merkin."
+          },
+          {
+            "label": "Uusi peli",
+            "text": "Napsauta hymiötä tai paina F2."
+          }
+        ]
+      },
+      {
+        "title": "Pelilaudan lukeminen",
+        "items": [
+          {
+            "label": "Tyhjä ruutu",
+            "text": "Yksikään miina ei kosketa sitä, joten peli avaa naapuriruudut puolestasi."
+          },
+          {
+            "label": "Numero (1–8)",
+            "text": "Kuinka monta miinaa koskettaa ruutua, myös vinottain."
+          },
+          {
+            "label": "Voitto ja häviö",
+            "text": "Voitat avaamalla kaikki miinattomat ruudut; miinoja ei tarvitse merkitä. Miinan napsauttaminen päättää pelin."
+          }
+        ]
+      },
+      {
+        "title": "Nopea päättely ja vinkit",
+        "items": [
+          {
+            "label": "Laske avaamattomat naapurit",
+            "text": "Jos ykkösellä on vain yksi avaamaton naapuri, miina on siinä. Jos kakkonen koskettaa jo kahta löytämääsi miinaa, muut naapurit ovat turvallisia."
+          },
+          {
+            "label": "Etene tyhjiltä alueilta",
+            "text": "Kun alue avautuu, etene sen reunoja pitkin, joissa tarkkailtavia naapureita on vähemmän."
+          }
+        ]
+      }
+    ]
+  }
+}

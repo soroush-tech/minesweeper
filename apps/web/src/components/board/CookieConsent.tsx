@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import cookieIcon from '../../assets/cookie.svg'
 import { Window } from '../../common/components/Window'
 import { type Consent, useConsentStore } from '../../common/store/useConsentStore'
@@ -13,6 +14,7 @@ type CookieConsentProps = {
 
 // Asks before using analytics cookies, and loads analytics only after a Yes.
 export const CookieConsent = ({ open, onClose }: CookieConsentProps) => {
+  const { t } = useTranslation()
   const consent = useConsentStore((state) => state.consent)
   const setConsent = useConsentStore((state) => state.setConsent)
 
@@ -31,7 +33,7 @@ export const CookieConsent = ({ open, onClose }: CookieConsentProps) => {
 
   return (
     <Window
-      title="Cookies"
+      title={t('cookies.title')}
       variant="dialog"
       className="cookieDialog"
       // The player has to answer Yes or No.
@@ -39,16 +41,14 @@ export const CookieConsent = ({ open, onClose }: CookieConsentProps) => {
     >
       <div className="cookieBody">
         <img src={cookieIcon} alt="" />
-        <p>
-          We use Google Analytics cookies to see how the game is used. Do you want to allow them?
-        </p>
+        <p>{t('cookies.question')}</p>
       </div>
       <div className="cookieButtons">
         <button className="windowButton dialogButton" onClick={() => answer('granted')}>
-          Yes
+          {t('buttons.yes')}
         </button>
         <button className="windowButton dialogButton" onClick={() => answer('denied')}>
-          No
+          {t('buttons.no')}
         </button>
       </div>
     </Window>

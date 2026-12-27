@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Saper online - Zagraj w klasykę",
+      "description": "Graj w Sapera online za darmo. Klasyczna łamigłówka z Windows w stylu retro: Początkujący, Zaawansowany, Ekspert lub własny rozmiar."
+    },
+    "how-to-play": {
+      "title": "Jak grać w Sapera - Zasady i sterowanie",
+      "description": "Naucz się grać w Sapera: odkrywaj pola, oznaczaj miny, czytaj liczby i rozpoczynaj nową grę."
+    },
+    "terms-and-conditions": {
+      "title": "Warunki korzystania - Saper online",
+      "description": "Warunki gry w Sapera na minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Polityka prywatności - Saper online",
+      "description": "Co minesweeper.is zapisuje i zbiera oraz jak zmienić swój wybór."
+    }
+  },
+  "menu": {
+    "game": "Gra",
+    "help": "Pomoc",
+    "new": "Nowa",
+    "beginner": "Początkujący",
+    "intermediate": "Zaawansowany",
+    "expert": "Ekspert",
+    "custom": "Niestandardowe...",
+    "marks": "Znaczniki (?)",
+    "color": "Kolor",
+    "bestTimes": "Najlepsze czasy...",
+    "exit": "Zakończ",
+    "helpTopics": "Tematy Pomocy",
+    "cookieSettings": "Ustawienia cookies",
+    "about": "Saper — informacje",
+    "language": "Język"
+  },
+  "custom": {
+    "title": "Pole niestandardowe",
+    "height": "Wysokość:",
+    "width": "Szerokość:",
+    "mines": "Miny:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Anuluj",
+    "yes": "Tak",
+    "no": "Nie"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Używamy plików cookie Google Analytics, aby sprawdzać, jak gra jest używana. Czy chcesz na nie zezwolić?"
+  },
+  "about": {
+    "version": "Wersja {{version}}",
+    "remake": "Wierna kopia klasycznej gry z Windows.",
+    "built": "Zbudowane w React i TypeScript: graj na minesweeper.is",
+    "source": "Kod źródłowy na GitHubie"
+  },
+  "help": {
+    "title": "Pomoc",
+    "howToPlay": "Jak grać",
+    "terms": "Warunki korzystania",
+    "privacy": "Polityka prywatności",
+    "englishOnly": "Ten tekst jest dostępny tylko po angielsku."
+  },
+  "howToPlay": {
+    "intro": "Odkryj wszystkie pola, na których nie ma miny.",
+    "sections": [
+      {
+        "title": "Sterowanie",
+        "items": [
+          {
+            "label": "Odkrywanie pola",
+            "text": "Kliknij lewym przyciskiem lub dotknij pola na telefonie. Pierwsze kliknięcie jest zawsze bezpieczne."
+          },
+          {
+            "label": "Oznaczanie miny",
+            "text": "Kliknij prawym przyciskiem lub przytrzymaj na telefonie, aby oznaczyć pole z miną i nie otworzyć go przypadkiem. Przy włączonych Znacznikach powtórz, aby postawić ?."
+          },
+          {
+            "label": "Nowa gra",
+            "text": "Kliknij buźkę lub naciśnij F2."
+          }
+        ]
+      },
+      {
+        "title": "Jak czytać planszę",
+        "items": [
+          {
+            "label": "Puste pole",
+            "text": "Nie styka się z żadną miną, więc gra sama otwiera sąsiednie pola."
+          },
+          {
+            "label": "Liczba (1–8)",
+            "text": "Ile min styka się z tym polem, także po skosie."
+          },
+          {
+            "label": "Wygrana i przegrana",
+            "text": "Aby wygrać, odkryj wszystkie pola bez min; min nie trzeba oznaczać. Kliknięcie miny kończy grę."
+          }
+        ]
+      },
+      {
+        "title": "Logika i wskazówki",
+        "items": [
+          {
+            "label": "Licz nieodkrytych sąsiadów",
+            "text": "Jeśli jedynka ma tylko jedno nieodkryte pole obok, to właśnie tam jest mina. Jeśli dwójka styka się już z dwiema znalezionymi minami, pozostałe sąsiednie pola są bezpieczne."
+          },
+          {
+            "label": "Zaczynaj od pustych obszarów",
+            "text": "Gdy otworzy się obszar, posuwaj się wzdłuż jego krawędzi, gdzie jest mniej sąsiadów do sprawdzenia."
+          }
+        ]
+      }
+    ]
+  }
+}

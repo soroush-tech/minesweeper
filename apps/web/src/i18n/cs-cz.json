@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Hledání min online - Zahrajte si klasiku",
+      "description": "Hrajte Hledání min online zdarma. Klasická logická hra z Windows v retro vzhledu: Začátečník, Pokročilý, Expert nebo vlastní velikost."
+    },
+    "how-to-play": {
+      "title": "Jak hrát Hledání min - Pravidla a ovládání",
+      "description": "Naučte se hrát Hledání min: odkrývejte pole, označujte miny, čtěte čísla a začněte novou hru."
+    },
+    "terms-and-conditions": {
+      "title": "Podmínky použití - Hledání min online",
+      "description": "Podmínky pro hraní Hledání min na minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Zásady ochrany soukromí - Hledání min online",
+      "description": "Co minesweeper.is ukládá a shromažďuje a jak změnit svou volbu."
+    }
+  },
+  "menu": {
+    "game": "Hra",
+    "help": "Nápověda",
+    "new": "Nová",
+    "beginner": "Začátečník",
+    "intermediate": "Pokročilý",
+    "expert": "Expert",
+    "custom": "Vlastní...",
+    "marks": "Značky (?)",
+    "color": "Barva",
+    "bestTimes": "Nejlepší časy...",
+    "exit": "Konec",
+    "helpTopics": "Témata nápovědy",
+    "cookieSettings": "Nastavení cookies",
+    "about": "O hře Hledání min",
+    "language": "Jazyk"
+  },
+  "custom": {
+    "title": "Vlastní pole",
+    "height": "Výška:",
+    "width": "Šířka:",
+    "mines": "Miny:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Zrušit",
+    "yes": "Ano",
+    "no": "Ne"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "question": "Používáme soubory cookie Google Analytics, abychom viděli, jak se hra používá. Chcete je povolit?"
+  },
+  "about": {
+    "version": "Verze {{version}}",
+    "remake": "Věrná předělávka klasické hry z Windows.",
+    "built": "Vytvořeno v Reactu a TypeScriptu: hrajte na minesweeper.is",
+    "source": "Zdrojový kód na GitHubu"
+  },
+  "help": {
+    "title": "Nápověda",
+    "howToPlay": "Jak hrát",
+    "terms": "Podmínky použití",
+    "privacy": "Zásady ochrany soukromí",
+    "englishOnly": "Tento text je dostupný pouze v angličtině."
+  },
+  "howToPlay": {
+    "intro": "Odkryjte všechna pole, na kterých není mina.",
+    "sections": [
+      {
+        "title": "Ovládání",
+        "items": [
+          {
+            "label": "Odkrytí pole",
+            "text": "Klikněte levým tlačítkem nebo na pole na telefonu klepněte. První kliknutí je vždy bezpečné."
+          },
+          {
+            "label": "Označení miny",
+            "text": "Kliknutím pravým tlačítkem nebo podržením na telefonu označíte pole s minou, abyste ho omylem neotevřeli. Se zapnutými Značkami zopakováním vložíte ?."
+          },
+          {
+            "label": "Nová hra",
+            "text": "Klikněte na smajlíka nebo stiskněte F2."
+          }
+        ]
+      },
+      {
+        "title": "Jak číst herní plochu",
+        "items": [
+          {
+            "label": "Prázdné pole",
+            "text": "Nedotýká se ho žádná mina, takže hra sousední pole otevře za vás."
+          },
+          {
+            "label": "Číslo (1–8)",
+            "text": "Kolik min se dotýká daného pole, i úhlopříčně."
+          },
+          {
+            "label": "Výhra a prohra",
+            "text": "Vyhrajete, když otevřete všechna pole bez min; miny označovat nemusíte. Kliknutím na minu hra končí."
+          }
+        ]
+      },
+      {
+        "title": "Rychlá logika a tipy",
+        "items": [
+          {
+            "label": "Počítejte neodkryté sousedy",
+            "text": "Má-li jednička jen jednoho neodkrytého souseda, je tam mina. Dotýká-li se dvojka už dvou nalezených min, ostatní sousední pole jsou bezpečná."
+          },
+          {
+            "label": "Postupujte od prázdných ploch",
+            "text": "Když se otevře plocha, postupujte po jejích okrajích, kde je méně sousedů ke sledování."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,35 +1,43 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useRoute } from '../../common/hooks/useRoute'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { LanguageMenu } from './LanguageMenu'
 
 // Entries for a menu dropdown. These are visual only — `check` renders a
 // leading ✓, `shortcut` right-aligns a hint, and a null entry is a separator.
 type MenuEntry = {
+  // Identifies the entry; `key` names its translation.
   label: string
+  key: string
   check?: boolean
   shortcut?: string
 } | null
 
 const gameMenuEntries: MenuEntry[] = [
-  { label: 'New', shortcut: 'F2' },
+  { label: 'New', key: 'new', shortcut: 'F2' },
   null,
-  { label: 'Beginner' },
-  { label: 'Intermediate' },
-  { label: 'Expert' },
-  { label: 'Custom...' },
+  { label: 'Beginner', key: 'beginner' },
+  { label: 'Intermediate', key: 'intermediate' },
+  { label: 'Expert', key: 'expert' },
+  { label: 'Custom...', key: 'custom' },
   null,
-  { label: 'Marks (?)' },
-  { label: 'Color' },
+  { label: 'Marks (?)', key: 'marks' },
+  { label: 'Color', key: 'color' },
   null,
-  { label: 'Best Times...' },
+  { label: 'Best Times...', key: 'bestTimes' },
   null,
-  { label: 'Exit' },
+  // Opens the list of languages.
+  { label: 'Language', key: 'language' },
+  null,
+  { label: 'Exit', key: 'exit' },
 ]
 
 const helpMenuEntries: MenuEntry[] = [
-  { label: 'Help Topics' },
-  { label: 'Cookie Settings' },
+  { label: 'Help Topics', key: 'helpTopics' },
+  { label: 'Cookie Settings', key: 'cookieSettings' },
   null,
-  { label: 'About Minesweeper' },
+  { label: 'About Minesweeper', key: 'about' },
 ]
 
 // Difficulty entries show a ✓ against the active one instead of a static check.
@@ -45,6 +53,8 @@ type WindowBarProps = {
 // The classic Windows Minesweeper menu bar with "Game" and "Help" dropdowns.
 // Only one is open at a time; selecting an entry invokes `onSelect`.
 export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
+  const { t } = useTranslation()
+  const { locale, page, navigate } = useRoute()
   const [openMenu, setOpenMenu] = useState<Menu | null>(null)
   const menuBarRef = useRef<HTMLDivElement>(null)
   const marks = useFlagStore((state) => state.marks)
@@ -103,6 +113,15 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
           {entries.map((entry, index) =>
             entry === null ? (
               <div key={`separator-${index}`} className="menuSeparator" />
+            ) : entry.label === 'Language' ? (
+              <LanguageMenu
+                key={entry.label}
+                locale={locale}
+                onSelect={(other) => {
+                  setOpenMenu(null)
+                  navigate(page, other)
+                }}
+              />
             ) : (
               <div
                 key={entry.label}
@@ -111,7 +130,7 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
                 onClick={() => handleSelect(entry.label)}
               >
                 <span className="menuCheck">{isChecked(entry) ? '✓' : ''}</span>
-                <span className="menuLabel">{entry.label}</span>
+                <span className="menuLabel">{t(`menu.${entry.key}`)}</span>
                 <span className="menuShortcut">{entry.shortcut ?? ''}</span>
               </div>
             ),
@@ -123,8 +142,8 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
 
   return (
     <div className="menuBar" ref={menuBarRef}>
-      {renderMenu('game', 'Game', gameMenuEntries)}
-      {renderMenu('help', 'Help', helpMenuEntries)}
+      {renderMenu('game', t('menu.game'), gameMenuEntries)}
+      {renderMenu('help', t('menu.help'), helpMenuEntries)}
     </div>
   )
 }

@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minolovec na spletu - Igrajte klasiko",
+      "description": "Brezplačno igrajte Minolovca na spletu. Klasična uganka iz sistema Windows v retro videzu: Začetnik, Srednje, Strokovnjak ali velikost po meri."
+    },
+    "how-to-play": {
+      "title": "Kako igrati Minolovca - Pravila in upravljanje",
+      "description": "Naučite se igrati Minolovca: odkrivajte polja, označujte mine, berite številke in začnite novo igro."
+    },
+    "terms-and-conditions": {
+      "title": "Pogoji uporabe - Minolovec na spletu",
+      "description": "Pogoji za igranje Minolovca na minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Pravilnik o zasebnosti - Minolovec na spletu",
+      "description": "Kaj minesweeper.is shranjuje in zbira ter kako spremeniti svojo izbiro."
+    }
+  },
+  "menu": {
+    "game": "Igra",
+    "help": "Pomoč",
+    "new": "Nova",
+    "beginner": "Začetnik",
+    "intermediate": "Srednje",
+    "expert": "Strokovnjak",
+    "custom": "Po meri...",
+    "marks": "Oznake (?)",
+    "color": "Barve",
+    "bestTimes": "Najboljši časi...",
+    "exit": "Izhod",
+    "helpTopics": "Teme pomoči",
+    "cookieSettings": "Nastavitve piškotkov",
+    "about": "O Minolovcu",
+    "language": "Jezik"
+  },
+  "custom": {
+    "title": "Polje po meri",
+    "height": "Višina:",
+    "width": "Širina:",
+    "mines": "Mine:"
+  },
+  "buttons": {
+    "ok": "V redu",
+    "cancel": "Prekliči",
+    "yes": "Da",
+    "no": "Ne"
+  },
+  "cookies": {
+    "title": "Piškotki",
+    "question": "Piškotke Google Analytics uporabljamo, da vidimo, kako se igra uporablja. Ali jih želite dovoliti?"
+  },
+  "about": {
+    "version": "Različica {{version}}",
+    "remake": "Zvesta predelava klasične igre iz sistema Windows.",
+    "built": "Narejeno z Reactom in TypeScriptom: igrajte na minesweeper.is",
+    "source": "Izvorna koda na GitHubu"
+  },
+  "help": {
+    "title": "Pomoč",
+    "howToPlay": "Kako igrati",
+    "terms": "Pogoji uporabe",
+    "privacy": "Pravilnik o zasebnosti",
+    "englishOnly": "To besedilo je na voljo samo v angleščini."
+  },
+  "howToPlay": {
+    "intro": "Odkrijte vsa polja, na katerih ni mine.",
+    "sections": [
+      {
+        "title": "Upravljanje",
+        "items": [
+          {
+            "label": "Odkrivanje polja",
+            "text": "Kliknite z levo tipko ali se ga na telefonu dotaknite. Prvi klik je vedno varen."
+          },
+          {
+            "label": "Označevanje mine",
+            "text": "Kliknite z desno tipko ali na telefonu pridržite, da označite polje z mino in ga pomotoma ne odprete. Če so Oznake vklopljene, ponovite za ?."
+          },
+          {
+            "label": "Nova igra",
+            "text": "Kliknite obraz ali pritisnite F2."
+          }
+        ]
+      },
+      {
+        "title": "Branje igralne plošče",
+        "items": [
+          {
+            "label": "Prazno polje",
+            "text": "Nobena mina se ga ne dotika, zato igra sosednja polja odpre namesto vas."
+          },
+          {
+            "label": "Številka (1–8)",
+            "text": "Koliko min se dotika tega polja, tudi diagonalno."
+          },
+          {
+            "label": "Zmaga in poraz",
+            "text": "Za zmago odprite vsa polja brez min; min vam ni treba označiti. Klik na mino konča igro."
+          }
+        ]
+      },
+      {
+        "title": "Hitra logika in nasveti",
+        "items": [
+          {
+            "label": "Štejte neodkrite sosede",
+            "text": "Če ima enica samo enega neodkritega soseda, je mina tam. Če se dvojka že dotika dveh najdenih min, so drugi sosedje varni."
+          },
+          {
+            "label": "Napredujte od praznih območij",
+            "text": "Ko se odpre območje, napredujte ob njegovih robovih, kjer je treba spremljati manj sosedov."
+          }
+        ]
+      }
+    ]
+  }
+}

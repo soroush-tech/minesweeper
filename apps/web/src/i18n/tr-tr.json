@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Mayın Tarlası online - Klasiği oyna",
+      "description": "Mayın Tarlası'nı ücretsiz online oynayın. Retro görünümlü klasik Windows bulmaca oyunu: Başlangıç, Orta, Uzman veya özel boyut."
+    },
+    "how-to-play": {
+      "title": "Mayın Tarlası nasıl oynanır - Kurallar ve kontroller",
+      "description": "Mayın Tarlası oynamayı öğrenin: kareleri açın, mayınları işaretleyin, sayıları okuyun ve yeni oyun başlatın."
+    },
+    "terms-and-conditions": {
+      "title": "Kullanım Koşulları - Mayın Tarlası online",
+      "description": "minesweeper.is'te Mayın Tarlası oynama koşulları."
+    },
+    "privacy-policy": {
+      "title": "Gizlilik Politikası - Mayın Tarlası online",
+      "description": "minesweeper.is'in neleri sakladığı ve topladığı, seçiminizi nasıl değiştireceğiniz."
+    }
+  },
+  "menu": {
+    "game": "Oyun",
+    "help": "Yardım",
+    "new": "Yeni",
+    "beginner": "Başlangıç",
+    "intermediate": "Orta",
+    "expert": "Uzman",
+    "custom": "Özel...",
+    "marks": "İşaretler (?)",
+    "color": "Renk",
+    "bestTimes": "En İyi Süreler...",
+    "exit": "Çıkış",
+    "helpTopics": "Yardım Konuları",
+    "cookieSettings": "Çerez Ayarları",
+    "about": "Mayın Tarlası Hakkında",
+    "language": "Dil"
+  },
+  "custom": {
+    "title": "Özel Alan",
+    "height": "Yükseklik:",
+    "width": "Genişlik:",
+    "mines": "Mayın:"
+  },
+  "buttons": {
+    "ok": "Tamam",
+    "cancel": "İptal",
+    "yes": "Evet",
+    "no": "Hayır"
+  },
+  "cookies": {
+    "title": "Çerezler",
+    "question": "Oyunun nasıl kullanıldığını görmek için Google Analytics çerezleri kullanıyoruz. İzin veriyor musunuz?"
+  },
+  "about": {
+    "version": "Sürüm {{version}}",
+    "remake": "Klasik Windows oyununun aslına sadık bir yeniden yapımı.",
+    "built": "React ve TypeScript ile yapıldı: minesweeper.is'te oynayın",
+    "source": "GitHub'da kaynak kodu"
+  },
+  "help": {
+    "title": "Yardım",
+    "howToPlay": "Nasıl oynanır",
+    "terms": "Kullanım Koşulları",
+    "privacy": "Gizlilik Politikası",
+    "englishOnly": "Bu metin yalnızca İngilizce olarak mevcuttur."
+  },
+  "howToPlay": {
+    "intro": "Mayın olmayan tüm kareleri açın.",
+    "sections": [
+      {
+        "title": "Kontroller",
+        "items": [
+          {
+            "label": "Kare açma",
+            "text": "Sol tıklayın veya telefonda dokunun. İlk tıklama her zaman güvenlidir."
+          },
+          {
+            "label": "Mayın işaretleme",
+            "text": "Mayın olduğunu bildiğiniz bir kareyi yanlışlıkla açmamak için sağ tıklayın veya telefonda basılı tutun. İşaretler açıksa ? koymak için tekrarlayın."
+          },
+          {
+            "label": "Yeni oyun",
+            "text": "Yüze tıklayın veya F2'ye basın."
+          }
+        ]
+      },
+      {
+        "title": "Tahtayı okuma",
+        "items": [
+          {
+            "label": "Boş kare",
+            "text": "Hiçbir mayına değmez, bu yüzden oyun komşu kareleri sizin için açar."
+          },
+          {
+            "label": "Sayı (1–8)",
+            "text": "Çaprazlar dahil, o kareye kaç mayın değdiğini gösterir."
+          },
+          {
+            "label": "Kazanma ve kaybetme",
+            "text": "Kazanmak için mayınsız tüm kareleri açın; mayınları işaretlemek zorunlu değildir. Bir mayına tıklamak oyunu bitirir."
+          }
+        ]
+      },
+      {
+        "title": "Hızlı mantık ve ipuçları",
+        "items": [
+          {
+            "label": "Açılmamış komşuları sayın",
+            "text": "Bir 1'in yanında yalnızca bir açılmamış kare varsa mayın oradadır. Bir 2 bulduğunuz iki mayına zaten değiyorsa diğer komşuları güvenlidir."
+          },
+          {
+            "label": "Boş alanlardan ilerleyin",
+            "text": "Bir alan açıldığında, takip edilecek komşunun daha az olduğu kenarları boyunca ilerleyin."
+          }
+        ]
+      }
+    ]
+  }
+}

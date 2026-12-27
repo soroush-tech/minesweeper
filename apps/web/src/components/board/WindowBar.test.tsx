@@ -1,3 +1,4 @@
+import { LOCALES } from '../../utils/getRoutePath'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { WindowBar } from './WindowBar'
 import { useFlagStore } from '../../common/store/useFlagStore'
@@ -30,6 +31,7 @@ describe('WindowBar', () => {
       'Marks (?)',
       'Color',
       'Best Times...',
+      'Language',
       'Exit',
     ])
   })
@@ -153,5 +155,27 @@ describe('WindowBar', () => {
 
     fireEvent.click(screen.getByText('Game'))
     expect(markCheckFor('Color')).toBe('')
+  })
+
+  it('lists the languages beside the Language entry', () => {
+    render(<WindowBar />)
+    fireEvent.click(screen.getByText('Game'))
+    expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
+
+    const entry = screen.getByRole('menuitem', { name: /Language/ })
+    fireEvent.mouseEnter(entry.parentElement!)
+    expect(screen.getAllByRole('menuitemradio')).toHaveLength(LOCALES.length)
+    expect(screen.getAllByRole('menuitemradio')[0]).toHaveTextContent('English')
+    expect(screen.getByRole('menuitemradio', { name: /English/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+
+    fireEvent.mouseLeave(entry.parentElement!)
+    expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
+
+    fireEvent.click(entry)
+    fireEvent.click(screen.getByRole('menuitemradio', { name: /Deutsch/ }))
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
 })

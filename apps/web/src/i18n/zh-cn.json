@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "扫雷在线版 - 畅玩经典",
+      "description": "免费在线玩扫雷。复古风格的经典 Windows 益智游戏:初级、中级、高级或自定义大小。"
+    },
+    "how-to-play": {
+      "title": "扫雷怎么玩 - 规则与操作",
+      "description": "学习扫雷玩法:翻开方块、标记地雷、读懂数字、开始新游戏。"
+    },
+    "terms-and-conditions": {
+      "title": "使用条款 - 扫雷在线版",
+      "description": "在 minesweeper.is 玩扫雷的使用条款。"
+    },
+    "privacy-policy": {
+      "title": "隐私政策 - 扫雷在线版",
+      "description": "minesweeper.is 保存和收集哪些信息,以及如何更改你的选择。"
+    }
+  },
+  "menu": {
+    "game": "游戏",
+    "help": "帮助",
+    "new": "开局",
+    "beginner": "初级",
+    "intermediate": "中级",
+    "expert": "高级",
+    "custom": "自定义...",
+    "marks": "标记 (?)",
+    "color": "颜色",
+    "bestTimes": "扫雷英雄榜...",
+    "exit": "退出",
+    "helpTopics": "帮助主题",
+    "cookieSettings": "Cookie 设置",
+    "about": "关于扫雷",
+    "language": "语言"
+  },
+  "custom": {
+    "title": "自定义雷区",
+    "height": "高度:",
+    "width": "宽度:",
+    "mines": "雷数:"
+  },
+  "buttons": {
+    "ok": "确定",
+    "cancel": "取消",
+    "yes": "是",
+    "no": "否"
+  },
+  "cookies": {
+    "title": "Cookie",
+    "question": "我们使用 Google Analytics 的 Cookie 来了解游戏的使用情况。是否允许?"
+  },
+  "about": {
+    "version": "版本 {{version}}",
+    "remake": "忠实重制经典 Windows 游戏。",
+    "built": "使用 React 和 TypeScript 制作,访问 minesweeper.is 即可游玩",
+    "source": "GitHub 上的源代码"
+  },
+  "help": {
+    "title": "帮助",
+    "howToPlay": "玩法说明",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "englishOnly": "此内容仅提供英文版。"
+  },
+  "howToPlay": {
+    "intro": "翻开所有没有地雷的方块。",
+    "sections": [
+      {
+        "title": "操作",
+        "items": [
+          {
+            "label": "翻开方块",
+            "text": "单击左键,手机上点按即可。第一次点击一定是安全的。"
+          },
+          {
+            "label": "标记地雷",
+            "text": "单击右键,手机上长按,标记你确定有雷的方块,以免误点。开启“标记”后,再操作一次会显示 ?。"
+          },
+          {
+            "label": "新游戏",
+            "text": "点击笑脸或按 F2。"
+          }
+        ]
+      },
+      {
+        "title": "读懂雷区",
+        "items": [
+          {
+            "label": "空白方块",
+            "text": "周围没有地雷,游戏会自动翻开相邻方块。"
+          },
+          {
+            "label": "数字 (1–8)",
+            "text": "该方块周围(含对角线)的地雷数量。"
+          },
+          {
+            "label": "胜负",
+            "text": "翻开所有无雷方块即获胜,不必标记地雷。点到地雷则游戏结束。"
+          }
+        ]
+      },
+      {
+        "title": "推理与技巧",
+        "items": [
+          {
+            "label": "数一数未翻开的邻格",
+            "text": "如果数字 1 旁边只有一个未翻开的方块,那里就是雷。如果数字 2 已经挨着两个你找到的雷,其余邻格都是安全的。"
+          },
+          {
+            "label": "从空白区域推进",
+            "text": "翻开一片区域后,沿着边缘向外推进,那里需要考虑的邻格更少。"
+          }
+        ]
+      }
+    ]
+  }
+}

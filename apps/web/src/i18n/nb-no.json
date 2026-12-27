@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "home": {
+      "title": "Minesveiper på nett - Spill klassikeren",
+      "description": "Spill Minesveiper gratis på nett. Det klassiske Windows-spillet i retrostil: Nybegynner, Viderekommen, Ekspert eller egen størrelse."
+    },
+    "how-to-play": {
+      "title": "Slik spiller du Minesveiper - Regler og styring",
+      "description": "Lær å spille Minesveiper: åpne ruter, merk miner, les tallene og start et nytt spill."
+    },
+    "terms-and-conditions": {
+      "title": "Vilkår for bruk - Minesveiper på nett",
+      "description": "Vilkårene for å spille Minesveiper på minesweeper.is."
+    },
+    "privacy-policy": {
+      "title": "Personvernerklæring - Minesveiper på nett",
+      "description": "Hva minesweeper.is lagrer og samler inn, og hvordan du endrer valget ditt."
+    }
+  },
+  "menu": {
+    "game": "Spill",
+    "help": "Hjelp",
+    "new": "Nytt",
+    "beginner": "Nybegynner",
+    "intermediate": "Viderekommen",
+    "expert": "Ekspert",
+    "custom": "Egendefinert...",
+    "marks": "Merker (?)",
+    "color": "Farge",
+    "bestTimes": "Beste tider...",
+    "exit": "Avslutt",
+    "helpTopics": "Hjelpeemner",
+    "cookieSettings": "Innstillinger for informasjonskapsler",
+    "about": "Om Minesveiper",
+    "language": "Språk"
+  },
+  "custom": {
+    "title": "Egendefinert felt",
+    "height": "Høyde:",
+    "width": "Bredde:",
+    "mines": "Miner:"
+  },
+  "buttons": {
+    "ok": "OK",
+    "cancel": "Avbryt",
+    "yes": "Ja",
+    "no": "Nei"
+  },
+  "cookies": {
+    "title": "Informasjonskapsler",
+    "question": "Vi bruker informasjonskapsler fra Google Analytics for å se hvordan spillet brukes. Vil du tillate dem?"
+  },
+  "about": {
+    "version": "Versjon {{version}}",
+    "remake": "En tro gjenskaping av det klassiske Windows-spillet.",
+    "built": "Laget med React og TypeScript: spill på minesweeper.is",
+    "source": "Kildekode på GitHub"
+  },
+  "help": {
+    "title": "Hjelp",
+    "howToPlay": "Slik spiller du",
+    "terms": "Vilkår for bruk",
+    "privacy": "Personvernerklæring",
+    "englishOnly": "Denne teksten finnes bare på engelsk."
+  },
+  "howToPlay": {
+    "intro": "Åpne alle rutene som ikke skjuler en mine.",
+    "sections": [
+      {
+        "title": "Styring",
+        "items": [
+          {
+            "label": "Åpne en rute",
+            "text": "Venstreklikk, eller trykk på ruten på mobilen. Det første klikket er alltid trygt."
+          },
+          {
+            "label": "Merke en mine",
+            "text": "Høyreklikk, eller hold fingeren nede på mobilen, for å merke en rute med mine så du ikke åpner den ved et uhell. Når Merker er på, gir ett klikk til et ?."
+          },
+          {
+            "label": "Nytt spill",
+            "text": "Klikk på ansiktet eller trykk F2."
+          }
+        ]
+      },
+      {
+        "title": "Slik leser du brettet",
+        "items": [
+          {
+            "label": "Tom rute",
+            "text": "Ingen miner berører den, så spillet åpner naborutene for deg."
+          },
+          {
+            "label": "Tall (1–8)",
+            "text": "Hvor mange miner som berører ruten, også på skrå."
+          },
+          {
+            "label": "Vinne eller tape",
+            "text": "Åpne alle ruter uten mine for å vinne; du trenger ikke merke minene. Klikker du på en mine, er spillet over."
+          }
+        ]
+      },
+      {
+        "title": "Rask logikk og tips",
+        "items": [
+          {
+            "label": "Tell de uåpnede naboene",
+            "text": "Har et 1-tall bare én uåpnet naborute, ligger minen der. Berører et 2-tall allerede to miner du har funnet, er de andre naboene trygge."
+          },
+          {
+            "label": "Jobb ut fra de tomme områdene",
+            "text": "Når et område åpner seg, jobb langs kanten, der det er færre naboer å følge med på."
+          }
+        ]
+      }
+    ]
+  }
+}
