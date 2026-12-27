@@ -6,9 +6,7 @@ export type HelpPage = (typeof HELP_PAGES)[number]
 
 export const DEFAULT_LOCALE: Locale = 'en-us'
 
-// The address of a page. It ends in "/", as GitHub Pages serves it; the home page in
-// the default language is the site root.
-export const getRoutePath = (locale: Locale, page: HelpPage | null) => {
-  if (page) return `/${locale}/${page}/`
-  return locale === DEFAULT_LOCALE ? '/' : `/${locale}/`
-}
+// The address of a page. It ends in "/", as GitHub Pages serves it. The site root shows the
+// default language's home page too, whose own address is this one.
+export const getRoutePath = (locale: Locale, page: HelpPage | null) =>
+  page ? `/${locale}/${page}/` : `/${locale}/`
