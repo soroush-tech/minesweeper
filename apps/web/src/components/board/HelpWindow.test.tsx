@@ -5,7 +5,7 @@ describe('HelpWindow', () => {
   it('opens on how to play', () => {
     render(<HelpWindow onClose={vi.fn()} />)
     expect(screen.getByText('Help')).toBeInTheDocument()
-    expect(screen.getByText(/Left-click a cell/)).toBeInTheDocument()
+    expect(screen.getByText(/Left-click it/)).toBeInTheDocument()
   })
 
   it('switches between the terms and the privacy policy', () => {
@@ -13,7 +13,7 @@ describe('HelpWindow', () => {
 
     fireEvent.click(screen.getByRole('link', { name: 'Terms of Use' }))
     expect(screen.getByRole('heading', { name: 'Terms of Use' })).toBeInTheDocument()
-    expect(screen.queryByText(/Left-click a cell/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Left-click it/)).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('link', { name: 'Privacy Policy' }))
     expect(screen.getByText(/Google Analytics/)).toBeInTheDocument()

@@ -59,11 +59,54 @@
   },
   "howToPlay": {
     "intro": "Decken Sie alle Felder auf, unter denen keine Mine liegt.",
-    "steps": [
-      "Mit der linken Maustaste ein Feld aufdecken.",
-      "Mit der rechten Maustaste eine Mine markieren — noch einmal für ein ?, wenn Merker aktiviert ist.",
-      "Eine Zahl zeigt, wie viele Minen an dieses Feld grenzen.",
-      "Auf das Gesicht klicken (oder F2 drücken), um ein neues Spiel zu starten."
+    "sections": [
+      {
+        "title": "Steuerung",
+        "items": [
+          {
+            "label": "Feld aufdecken",
+            "text": "Linksklick, auf dem Handy antippen. Der erste Klick ist immer sicher."
+          },
+          {
+            "label": "Mine markieren",
+            "text": "Rechtsklick, auf dem Handy gedrückt halten, um ein Feld mit einer Mine zu markieren, damit Sie es nicht versehentlich öffnen. Ist Merker aktiviert, ergibt ein weiteres Mal ein ?."
+          },
+          {
+            "label": "Neues Spiel",
+            "text": "Auf das Gesicht klicken oder F2 drücken."
+          }
+        ]
+      },
+      {
+        "title": "Das Spielfeld lesen",
+        "items": [
+          {
+            "label": "Leeres Feld",
+            "text": "Es grenzt an keine Mine, deshalb öffnet das Spiel die Nachbarfelder selbst."
+          },
+          {
+            "label": "Zahl (1–8)",
+            "text": "So viele Minen grenzen an dieses Feld, auch diagonal."
+          },
+          {
+            "label": "Gewinnen oder verlieren",
+            "text": "Wer alle Felder ohne Mine aufdeckt, gewinnt; die Minen müssen nicht markiert sein. Ein Klick auf eine Mine beendet das Spiel."
+          }
+        ]
+      },
+      {
+        "title": "Logik und Tipps",
+        "items": [
+          {
+            "label": "Unaufgedeckte Nachbarn zählen",
+            "text": "Hat eine 1 nur ein unaufgedecktes Nachbarfeld, liegt dort die Mine. Grenzt eine 2 schon an zwei gefundene Minen, sind ihre anderen Nachbarn sicher."
+          },
+          {
+            "label": "Von den freien Flächen aus",
+            "text": "Ist eine Fläche offen, arbeiten Sie sich an ihrem Rand entlang vor, wo es weniger Nachbarn zu beachten gibt."
+          }
+        ]
+      }
     ]
   }
 }

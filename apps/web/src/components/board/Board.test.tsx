@@ -89,10 +89,10 @@ describe('Board', () => {
 
   it('opens the Help Topics window from the Help menu', () => {
     render(renderWithProvider(MineSweeper))
-    expect(screen.queryByText(/Left-click a cell/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Left-click it/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByText('Help'))
     fireEvent.click(screen.getByText('Help Topics'))
-    expect(screen.getByText(/Left-click a cell/)).toBeInTheDocument()
+    expect(screen.getByText(/Left-click it/)).toBeInTheDocument()
   })
 
   it('opens the About window from the Help menu', () => {

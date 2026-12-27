@@ -58,12 +58,55 @@
     "englishOnly": ""
   },
   "howToPlay": {
-    "intro": "Clear every cell that isn't a mine.",
-    "steps": [
-      "Left-click a cell to reveal it.",
-      "Right-click to flag a mine — again for a ? when Marks is on.",
-      "A number is how many mines touch that cell.",
-      "Click the face (or press F2) to start a new game."
+    "intro": "Clear every square that isn't a mine.",
+    "sections": [
+      {
+        "title": "Controls",
+        "items": [
+          {
+            "label": "Reveal a square",
+            "text": "Left-click it, or tap it on mobile. Your first click is always safe."
+          },
+          {
+            "label": "Flag a mine",
+            "text": "Right-click, or tap and hold on mobile, to mark a square you know has a mine so you don't accidentally open it. With Marks on, do it again for a ?."
+          },
+          {
+            "label": "New game",
+            "text": "Click the face or press F2."
+          }
+        ]
+      },
+      {
+        "title": "How to read the board",
+        "items": [
+          {
+            "label": "Blank square",
+            "text": "No mines touch it, so the game opens the neighboring squares for you."
+          },
+          {
+            "label": "Number (1–8)",
+            "text": "How many mines touch that square, including diagonally."
+          },
+          {
+            "label": "Win or lose",
+            "text": "Open every square without a mine to win; you don't have to flag the mines. Clicking a mine ends the game."
+          }
+        ]
+      },
+      {
+        "title": "Quick logic and tips",
+        "items": [
+          {
+            "label": "Count the unopened neighbors",
+            "text": "If a 1 has only one unopened square next to it, that square is a mine. If a 2 already touches two mines you have found, its other neighbors are safe."
+          },
+          {
+            "label": "Work from the blank areas",
+            "text": "Once a patch opens up, work outward along its edges, where there are fewer neighbors to track."
+          }
+        ]
+      }
     ]
   }
 }
