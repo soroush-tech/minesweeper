@@ -1,3 +1,5 @@
+import { precacheGame } from '../utils/precacheGame'
+
 let started: Promise<unknown> | undefined
 
 // MSW is the backend in every environment — the handlers run the game against
@@ -6,7 +8,14 @@ let started: Promise<unknown> | undefined
 // on if the worker fails, so a broken worker still shows the app.
 export function onBeforeRenderClient() {
   started ??= import('../service/mocks/runtime')
-    .then(({ worker }) => worker.start({ onUnhandledRequest: 'bypass' }))
+    .then(async ({ worker }) => {
+      await worker.start({
+        onUnhandledRequest: 'bypass',
+        // Caches the game for offline play, and loads the mock worker.
+        serviceWorker: { url: '/sw.js' },
+      })
+      precacheGame()
+    })
     .catch((error: Error) => console.error('msw worker error', error))
   return started
 }

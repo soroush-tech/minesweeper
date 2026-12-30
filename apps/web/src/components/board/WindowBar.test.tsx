@@ -1,5 +1,5 @@
 import { LOCALES } from '../../utils/getRoutePath'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import { WindowBar } from './WindowBar'
 import { useFlagStore } from '../../common/store/useFlagStore'
 
@@ -177,5 +177,21 @@ describe('WindowBar', () => {
     fireEvent.click(entry)
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Deutsch/ }))
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+})
+
+describe('WindowBar install entry', () => {
+  it('is offered only when the browser can install the game', () => {
+    const prompt = vi.fn(() => Promise.resolve())
+    render(<WindowBar />)
+    fireEvent.click(screen.getByText('Game'))
+    expect(screen.queryByText('Install App')).toBeNull()
+
+    act(() => {
+      window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt }))
+    })
+    fireEvent.click(screen.getByText('Install App'))
+
+    expect(prompt).toHaveBeenCalled()
   })
 })

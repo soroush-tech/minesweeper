@@ -19,6 +19,8 @@ export function Head() {
         <link rel="alternate" hrefLang="x-default" href={alternates[0].url} />
       )}
       <meta name="theme-color" content="#008080" />
+      <link rel="manifest" href={`/manifest-${data.locale}.webmanifest`} />
+      <link rel="apple-touch-icon" href="/minesweeper.png" />
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Minesweeper" />

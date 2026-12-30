@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Uygulamayı yükle",
     "game": "Oyun",
     "help": "Yardım",
     "new": "Yeni",

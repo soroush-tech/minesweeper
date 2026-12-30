@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Installa app",
     "game": "Partita",
     "help": "Aiuto",
     "new": "Nuova",

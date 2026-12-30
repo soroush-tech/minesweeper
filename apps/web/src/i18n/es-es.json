@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Instalar aplicación",
     "game": "Juego",
     "help": "Ayuda",
     "new": "Nuevo",

@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Inštalovať aplikáciu",
     "game": "Hra",
     "help": "Pomocník",
     "new": "Nová",

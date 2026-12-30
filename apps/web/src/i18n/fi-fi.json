@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Asenna sovellus",
     "game": "Peli",
     "help": "Ohje",
     "new": "Uusi",

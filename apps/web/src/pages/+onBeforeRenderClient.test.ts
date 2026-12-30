@@ -27,6 +27,9 @@ describe('onBeforeRenderClient', () => {
     activateWorker()
     await waiting
     expect(done).toHaveBeenCalled()
+    expect(mocks.start).toHaveBeenCalledWith(
+      expect.objectContaining({ serviceWorker: { url: '/sw.js' } }),
+    )
   })
 
   it('starts the worker once, however often pages render', async () => {

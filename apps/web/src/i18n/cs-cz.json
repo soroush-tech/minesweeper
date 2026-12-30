@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Nainstalovat aplikaci",
     "game": "Hra",
     "help": "Nápověda",
     "new": "Nová",

@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "App installeren",
     "game": "Spel",
     "help": "Help",
     "new": "Nieuw",

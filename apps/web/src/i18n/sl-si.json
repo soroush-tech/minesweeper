@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Namesti aplikacijo",
     "game": "Igra",
     "help": "Pomoč",
     "new": "Nova",

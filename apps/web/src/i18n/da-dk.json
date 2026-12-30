@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Installer app",
     "game": "Spil",
     "help": "Hjælp",
     "new": "Nyt",

@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Alkalmazás telepítése",
     "game": "Játék",
     "help": "Súgó",
     "new": "Új",
