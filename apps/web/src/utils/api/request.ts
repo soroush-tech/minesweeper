@@ -1,11 +1,14 @@
 import qs from 'query-string'
 import axios, {
+  AxiosError,
   type AxiosInstance,
   type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
   type RawAxiosRequestHeaders,
 } from 'axios'
 import { removeEmptyValues } from '../removeEmptyValues'
 import { REQUEST_TIMEOUT } from '../../config.ts'
+import { reactivateWorker } from '../reactivateWorker.ts'
 
 const errorHandler = (error: Error) => {
   if (error.message.includes('Network Error')) {
@@ -56,12 +59,25 @@ export const createRequest = (defaultOptions: AxiosRequestConfig = {}): AxiosIns
     return req
   })
 
-  request.interceptors.response.use((res) => {
-    if (process.env.NODE_ENV !== 'production') {
-      console.log('API response', res)
-    }
-    return res
-  }, errorHandler)
+  request.interceptors.response.use(
+    (res) => {
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('API response', res)
+      }
+      return res
+    },
+    async (error: AxiosError) => {
+      const config = error.config as
+        (InternalAxiosRequestConfig & { retried?: boolean }) | undefined
+      // What the origin answers when a request gets past the mock worker.
+      const escaped = [404, 405].includes(error.response?.status ?? 0)
+      if (!escaped || !config || config.retried) return errorHandler(error)
+
+      await reactivateWorker()
+      config.retried = true
+      return request(config)
+    },
+  )
 
   return request
 }
