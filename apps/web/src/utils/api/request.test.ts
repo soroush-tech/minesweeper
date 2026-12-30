@@ -42,4 +42,11 @@ describe('createRequest', () => {
     await expect(createRequest({ adapter }).get('/board/a')).rejects.toThrow('failed')
     expect(reactivateWorker).not.toHaveBeenCalled()
   })
+
+  it('passes on a failure that has no answer', async () => {
+    const adapter = vi.fn(() => Promise.reject(new AxiosError('Network Error')))
+
+    await expect(createRequest({ adapter }).get('/board/a')).rejects.toMatchObject({ code: 520 })
+    expect(reactivateWorker).not.toHaveBeenCalled()
+  })
 })
