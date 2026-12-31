@@ -16,6 +16,7 @@ import { HelpWindow } from './HelpWindow'
 import { AboutWindow } from './AboutWindow'
 import { CookieConsent } from './CookieConsent'
 import { Board } from './Board'
+import { EmptyBoard } from './EmptyBoard'
 
 // Classic difficulty presets: `rows` is the board height, `cells` the width.
 const presets: Record<string, Options> = {
@@ -127,7 +128,11 @@ export const MineSweeper = () => {
       {open && (
         <Window title="Minesweeper" icon={windowIcon} onClose={handleClose} heading={!page}>
           <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
-          {hydrated && <Board key={generation} options={options} />}
+          {hydrated ? (
+            <Board key={generation} options={options} />
+          ) : (
+            <EmptyBoard options={options} />
+          )}
         </Window>
       )}
       {customOpen && (

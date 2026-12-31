@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server'
 import { renderWithProvider } from '../renderWithProvider'
 import { useConsentStore } from '../common/store/useConsentStore'
 import { useFlagStore } from '../common/store/useFlagStore'
+import { useGameStore } from '../common/store/useGameStore'
 import App from '../App'
 import { I18nextProvider } from 'react-i18next'
 import { getI18n } from '../i18n'
@@ -66,10 +67,12 @@ describe('pre-built page', () => {
     )
     useConsentStore.setState({ consent: 'granted' })
     useFlagStore.setState({ color: false, marks: false })
+    useGameStore.setState({ difficulty: 'Expert', options: { rows: 16, cells: 30, mines: 99 } })
     const container = document.body.appendChild(document.createElement('div'))
     container.innerHTML = renderToString(renderWithProvider(App))
+    // The HTML has an empty Beginner field, as the saved size is known only to the browser.
+    expect(container.querySelectorAll('.field .cell')).toHaveLength(81)
     // What depends on the browser is left out of the HTML.
-    expect(container.querySelector('.field')).toBeNull()
     expect(container.querySelector('.cookieDialog')).toBeNull()
 
     const onRecoverableError = vi.fn()

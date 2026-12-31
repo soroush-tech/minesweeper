@@ -6,7 +6,8 @@ import { TimerCounter } from './TimerCounter'
 import { useBoard } from '../../common/hooks/useBoard'
 import { useTrackGame } from '../../common/hooks/useTrackGame'
 import { ObserverFace } from './ObserverFace'
-import { type Board as BoardT, generateMinesweeperGrid } from '../../utils/generateMinesweeperGrid'
+import { type Board as BoardT } from '../../utils/generateMinesweeperGrid'
+import { createEmptyBoard } from '../../utils/createEmptyBoard'
 
 interface Options {
   rows: number
@@ -28,14 +29,7 @@ export const Board = ({ options }: BoardProps) => {
   const isRevealing = useIsMutating() > 0
   // Guard on the data itself, not on `isFetched` — that also turns true when the
   // request failed, and the board would be undefined.
-  const board: BoardT = data ?? {
-    options,
-    id: 'new',
-    field: generateMinesweeperGrid(options),
-    start: null,
-    end: null,
-    win: false,
-  }
+  const board: BoardT = data ?? createEmptyBoard(options)
   return (
     <div className="board">
       <div className="header">
