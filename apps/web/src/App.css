@@ -16,17 +16,19 @@ div {
   display: flex;
 }
 
-/* The installed app is the game window alone, without the desktop around it. */
+/* The installed app is the game window alone, without the desktop around it.
+   The selectors are stronger than usual, as the styles they undo load later. */
 @media (display-mode: standalone) {
-  body {
+  html body {
+    min-width: 0;
     padding-bottom: 0;
   }
 
-  #root {
+  html #root {
     padding: 0;
   }
 
-  .taskbar {
+  #root .taskbar {
     display: none;
   }
 
@@ -35,12 +37,7 @@ div {
     display: none;
   }
 
-  .minesweeper {
+  #root .minesweeper {
     margin: 0;
-  }
-
-  .minesweeper > .window:first-child {
-    min-width: 100vw;
-    min-height: 100vh;
   }
 }

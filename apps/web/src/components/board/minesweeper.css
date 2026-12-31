@@ -121,6 +121,12 @@
     white-space: nowrap;
   }
 
+  /* The installed app's list of languages. */
+  .menuSelect {
+    color-scheme: light;
+    font: inherit;
+  }
+
   .menuSubmenuWrapper {
     display: block;
     position: relative;

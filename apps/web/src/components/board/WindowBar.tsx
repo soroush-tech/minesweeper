@@ -81,7 +81,7 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
       const key = event.key.toLowerCase()
       if (key === 'g') setOpenMenu((menu) => (menu === 'game' ? null : 'game'))
       else if (key === 'h') setOpenMenu((menu) => (menu === 'help' ? null : 'help'))
