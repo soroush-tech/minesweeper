@@ -15,3 +15,29 @@
 div {
   display: flex;
 }
+
+/* The installed app is the game window alone, without the desktop around it.
+   The selectors are stronger than usual, as the styles they undo load later. */
+@media (display-mode: standalone) {
+  html body {
+    min-width: 0;
+    padding-bottom: 0;
+  }
+
+  html #root {
+    padding: 0;
+  }
+
+  #root .taskbar {
+    display: none;
+  }
+
+  /* The icon stays while the game is closed, to open it again. */
+  #root:has(.minesweeper .menuBar) .desktopIcon {
+    display: none;
+  }
+
+  #root .minesweeper {
+    margin: 0;
+  }
+}

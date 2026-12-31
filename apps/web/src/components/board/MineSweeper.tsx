@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useHydrated } from 'vike-react/useHydrated'
 import './minesweeper.css'
 import windowIcon from '../../assets/window-icon.svg'
+import { fitAppWindow } from '../../utils/fitAppWindow'
 import { type Options } from '../../utils/generateMinesweeperGrid'
 import { useFlagStore } from '../../common/store/useFlagStore'
 import { useGameStore } from '../../common/store/useGameStore'
@@ -15,6 +16,7 @@ import { HelpWindow } from './HelpWindow'
 import { AboutWindow } from './AboutWindow'
 import { CookieConsent } from './CookieConsent'
 import { Board } from './Board'
+import { EmptyBoard } from './EmptyBoard'
 
 // Classic difficulty presets: `rows` is the board height, `cells` the width.
 const presets: Record<string, Options> = {
@@ -41,6 +43,16 @@ export const MineSweeper = () => {
   const { page, navigate } = useRoute()
   const [aboutOpen, setAboutOpen] = useState(false)
   const [cookiesOpen, setCookiesOpen] = useState(false)
+
+  // The installed app's window follows the size of the game.
+  const rootRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const game = open && rootRef.current?.querySelector<HTMLElement>(':scope > .window')
+    if (!game || !window.ResizeObserver) return
+    const observer = new ResizeObserver(() => fitAppWindow(game))
+    observer.observe(game)
+    return () => observer.disconnect()
+  }, [open])
 
   // Start a fresh board of the given size. Remounting Board (via the changed
   // key) resets its query id to 'new', and dropping the cached 'new' board
@@ -109,11 +121,18 @@ export const MineSweeper = () => {
   }
 
   return (
-    <div className={`minesweeper${color ? '' : ' grayscale'}${focused ? '' : ' blurred'}`}>
+    <div
+      ref={rootRef}
+      className={`minesweeper${color ? '' : ' grayscale'}${focused ? '' : ' blurred'}`}
+    >
       {open && (
         <Window title="Minesweeper" icon={windowIcon} onClose={handleClose} heading={!page}>
           <WindowBar onSelect={handleSelect} activeDifficulty={difficulty} />
-          {hydrated && <Board key={generation} options={options} />}
+          {hydrated ? (
+            <Board key={generation} options={options} />
+          ) : (
+            <EmptyBoard options={options} />
+          )}
         </Window>
       )}
       {customOpen && (

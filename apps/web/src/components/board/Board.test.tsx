@@ -220,8 +220,8 @@ describe('Board', () => {
     fireEvent.click(screen.getByText('Help'))
     fireEvent.click(screen.getByText('Cookie Settings'))
 
-    fireEvent.click(screen.getByText('No'))
+    fireEvent.click(screen.getByText('Accept'))
 
-    expect(screen.queryByText('No')).not.toBeInTheDocument()
+    expect(screen.queryByText('Accept')).not.toBeInTheDocument()
   })
 })

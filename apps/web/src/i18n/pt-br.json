@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Instalar aplicativo",
     "game": "Jogo",
     "help": "Ajuda",
     "new": "Novo",
@@ -43,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Cancelar",
-    "yes": "Sim",
-    "no": "Não"
+    "accept": "Aceitar"
   },
   "cookies": {
     "title": "Cookies",
-    "question": "Usamos cookies do Google Analytics para ver como o jogo é usado. Deseja permiti-los?"
+    "question": "Este programa usa cookies para coletar dados de jogo e para retomar sua partida na próxima visita ou após o recarregamento.",
+    "details": "Para obter mais informações, consulte os <terms>Termos de Uso</terms> e a <privacy>Política de Privacidade</privacy>."
   },
   "about": {
     "version": "Versão {{version}}",

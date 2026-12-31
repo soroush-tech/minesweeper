@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "Installer app",
     "game": "Spil",
     "help": "Hjælp",
     "new": "Nyt",
@@ -43,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Annuller",
-    "yes": "Ja",
-    "no": "Nej"
+    "accept": "Accepter"
   },
   "cookies": {
     "title": "Cookies",
-    "question": "Vi bruger cookies fra Google Analytics til at se, hvordan spillet bruges. Vil du tillade dem?"
+    "question": "Dette program bruger cookies til at indsamle spildata og til at genoptage dit spil ved næste besøg eller efter genindlæsning.",
+    "details": "Du kan finde flere oplysninger i <terms>Vilkår for brug</terms> og <privacy>Privatlivspolitikken</privacy>."
   },
   "about": {
     "version": "Version {{version}}",

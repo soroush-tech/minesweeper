@@ -1,5 +1,5 @@
 import { LOCALES } from '../../utils/getRoutePath'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import { WindowBar } from './WindowBar'
 import { useFlagStore } from '../../common/store/useFlagStore'
 
@@ -177,5 +177,38 @@ describe('WindowBar', () => {
     fireEvent.click(entry)
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Deutsch/ }))
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  })
+})
+
+describe('WindowBar install entry', () => {
+  it('is offered only when the browser can install the game', () => {
+    const prompt = vi.fn(() => Promise.resolve())
+    render(<WindowBar />)
+    fireEvent.click(screen.getByText('Game'))
+    expect(screen.queryByText('Install App')).toBeNull()
+
+    act(() => {
+      window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt }))
+    })
+    fireEvent.click(screen.getByText('Install App'))
+
+    expect(prompt).toHaveBeenCalled()
+  })
+
+  it('lists the languages in a native dropdown in the installed app', () => {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }))
+    render(<WindowBar />)
+    fireEvent.click(screen.getByText('Game'))
+    const select = screen.getByRole('combobox', { name: 'Language' })
+    expect(select).toHaveValue('en-us')
+    expect(screen.getAllByRole('option')).toHaveLength(23)
+
+    // Typing in the list does not set off the menu shortcuts.
+    fireEvent.keyDown(select, { key: 'g' })
+    expect(select).toBeInTheDocument()
+
+    fireEvent.change(select, { target: { value: 'de-de' } })
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    vi.unstubAllGlobals()
   })
 })

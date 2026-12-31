@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type Locale } from '../../utils/getRoutePath'
+import { isStandalone } from '../../utils/isStandalone'
 
 // Each language is listed under its own name: English first, the rest in the order of their
 // English names.
@@ -43,6 +44,29 @@ type LanguageMenuProps = {
 export const LanguageMenu = ({ locale, onSelect }: LanguageMenuProps) => {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+
+  // The installed app's window is too small for a list beside the menu. The system draws
+  // the list of a native dropdown, which may reach past the window.
+  if (isStandalone()) {
+    return (
+      <label className="menuDropdownItem">
+        <span className="menuCheck" />
+        <span className="menuLabel">{t('menu.language')}</span>
+        <select
+          className="menuSelect"
+          aria-label={t('menu.language')}
+          value={locale}
+          onChange={(event) => onSelect(event.target.value as Locale)}
+        >
+          {locales.map((other) => (
+            <option key={other} value={other} lang={other}>
+              {languageNames[other]}
+            </option>
+          ))}
+        </select>
+      </label>
+    )
+  }
 
   return (
     <div

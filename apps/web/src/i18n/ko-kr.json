@@ -18,6 +18,7 @@
     }
   },
   "menu": {
+    "install": "앱 설치",
     "game": "게임",
     "help": "도움말",
     "new": "새 게임",
@@ -43,12 +44,12 @@
   "buttons": {
     "ok": "확인",
     "cancel": "취소",
-    "yes": "예",
-    "no": "아니요"
+    "accept": "동의"
   },
   "cookies": {
     "title": "쿠키",
-    "question": "게임이 어떻게 사용되는지 확인하기 위해 Google Analytics 쿠키를 사용합니다. 허용하시겠습니까?"
+    "question": "이 프로그램은 게임 플레이 데이터를 수집하고 다음 방문 시나 새로고침 후에 게임을 이어서 진행하기 위해 쿠키를 사용합니다.",
+    "details": "자세한 내용은 <terms>이용 약관</terms> 및 <privacy>개인정보 처리방침</privacy>을 참조하십시오."
   },
   "about": {
     "version": "버전 {{version}}",

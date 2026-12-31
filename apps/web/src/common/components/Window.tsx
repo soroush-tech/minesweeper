@@ -11,8 +11,6 @@ type WindowProps = {
   // 'dialog' shows a single close button wired to `onClose`.
   variant?: 'app' | 'dialog'
   onClose?: () => void
-  // Greys out a dialog's close button, like maximize on the app window.
-  closeDisabled?: boolean
   // Makes the title the page's heading.
   heading?: boolean
   className?: string
@@ -29,7 +27,6 @@ export const Window = ({
   icon,
   variant = 'app',
   onClose,
-  closeDisabled,
   heading,
   className,
   children,
@@ -90,11 +87,7 @@ export const Window = ({
               </span>
             </>
           ) : (
-            <span
-              className={closeDisabled ? 'windowButton disabled' : 'windowButton'}
-              aria-disabled={closeDisabled}
-              onClick={closeDisabled ? undefined : onClose}
-            >
+            <span className="windowButton" onClick={onClose}>
               <img src={closeIcon} alt="close" />
             </span>
           )}

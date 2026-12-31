@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRoute } from '../../common/hooks/useRoute'
 import { useFlagStore } from '../../common/store/useFlagStore'
+import { useInstallStore } from '../../common/store/useInstallStore'
 import { LanguageMenu } from './LanguageMenu'
 
 // Entries for a menu dropdown. These are visual only — `check` renders a
@@ -30,6 +31,8 @@ const gameMenuEntries: MenuEntry[] = [
   // Opens the list of languages.
   { label: 'Language', key: 'language' },
   null,
+  // Listed only while the browser offers to install the game.
+  { label: 'Install App', key: 'install' },
   { label: 'Exit', key: 'exit' },
 ]
 
@@ -61,6 +64,8 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
   const toggleMarks = useFlagStore((state) => state.toggleMarks)
   const color = useFlagStore((state) => state.color)
   const toggleColor = useFlagStore((state) => state.toggleColor)
+  const offer = useInstallStore((state) => state.offer)
+  const install = useInstallStore((state) => state.install)
 
   useEffect(() => {
     if (!openMenu) return
@@ -76,7 +81,7 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
       const key = event.key.toLowerCase()
       if (key === 'g') setOpenMenu((menu) => (menu === 'game' ? null : 'game'))
       else if (key === 'h') setOpenMenu((menu) => (menu === 'help' ? null : 'help'))
@@ -90,6 +95,7 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
     setOpenMenu(null)
     if (label === 'Marks (?)') return toggleMarks()
     if (label === 'Color') return toggleColor()
+    if (label === 'Install App') return install()
     onSelect?.(label)
   }
 
@@ -142,7 +148,11 @@ export const WindowBar = ({ onSelect, activeDifficulty }: WindowBarProps) => {
 
   return (
     <div className="menuBar" ref={menuBarRef}>
-      {renderMenu('game', t('menu.game'), gameMenuEntries)}
+      {renderMenu(
+        'game',
+        t('menu.game'),
+        gameMenuEntries.filter((entry) => offer || entry?.label !== 'Install App'),
+      )}
       {renderMenu('help', t('menu.help'), helpMenuEntries)}
     </div>
   )
