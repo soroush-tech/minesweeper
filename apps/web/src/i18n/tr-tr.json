@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "Tamam",
     "cancel": "İptal",
-    "yes": "Evet",
-    "no": "Hayır"
+    "accept": "Kabul et"
   },
   "cookies": {
     "title": "Çerezler",
-    "question": "Oyunun nasıl kullanıldığını görmek için Google Analytics çerezleri kullanıyoruz. İzin veriyor musunuz?"
+    "question": "Bu program, oyun verilerini toplamak ve bir sonraki ziyaretinizde veya yeniden yüklemeden sonra oyununuza devam etmek için çerez kullanır.",
+    "details": "Daha fazla bilgi için bkz. <terms>Kullanım Koşulları</terms> ve <privacy>Gizlilik Politikası</privacy>."
   },
   "about": {
     "version": "Sürüm {{version}}",

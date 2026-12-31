@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Annuleren",
-    "yes": "Ja",
-    "no": "Nee"
+    "accept": "Accepteren"
   },
   "cookies": {
     "title": "Cookies",
-    "question": "We gebruiken cookies van Google Analytics om te zien hoe het spel wordt gebruikt. Wil je ze toestaan?"
+    "question": "Dit programma gebruikt cookies om spelgegevens te verzamelen en om uw spel te hervatten bij uw volgende bezoek of na het opnieuw laden.",
+    "details": "Raadpleeg voor meer informatie de <terms>Gebruiksvoorwaarden</terms> en het <privacy>Privacybeleid</privacy>."
   },
   "about": {
     "version": "Versie {{version}}",

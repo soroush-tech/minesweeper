@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Peruuta",
-    "yes": "Kyllä",
-    "no": "Ei"
+    "accept": "Hyväksy"
   },
   "cookies": {
     "title": "Evästeet",
-    "question": "Käytämme Google Analyticsin evästeitä nähdäksemme, miten peliä käytetään. Sallitko ne?"
+    "question": "Tämä ohjelma käyttää evästeitä pelitietojen keräämiseen ja pelisi jatkamiseen seuraavalla käynnillä tai uudelleenlatauksen jälkeen.",
+    "details": "Lisätietoja saat näistä: <terms>Käyttöehdot</terms> ja <privacy>Tietosuojakäytäntö</privacy>."
   },
   "about": {
     "version": "Versio {{version}}",

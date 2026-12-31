@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Zrušit",
-    "yes": "Ano",
-    "no": "Ne"
+    "accept": "Přijmout"
   },
   "cookies": {
     "title": "Cookies",
-    "question": "Používáme soubory cookie Google Analytics, abychom viděli, jak se hra používá. Chcete je povolit?"
+    "question": "Tento program používá soubory cookie ke shromažďování herních dat a k obnovení vaší hry při příští návštěvě nebo po opětovném načtení.",
+    "details": "Další informace naleznete v dokumentech <terms>Podmínky použití</terms> a <privacy>Zásady ochrany osobních údajů</privacy>."
   },
   "about": {
     "version": "Verze {{version}}",

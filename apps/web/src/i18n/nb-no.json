@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Avbryt",
-    "yes": "Ja",
-    "no": "Nei"
+    "accept": "Godta"
   },
   "cookies": {
     "title": "Informasjonskapsler",
-    "question": "Vi bruker informasjonskapsler fra Google Analytics for å se hvordan spillet brukes. Vil du tillate dem?"
+    "question": "Dette programmet bruker informasjonskapsler til å samle inn spilldata og til å gjenoppta spillet ditt ved neste besøk eller etter ny innlasting.",
+    "details": "Du finner mer informasjon i <terms>Vilkårene for bruk</terms> og <privacy>Personvernerklæringen</privacy>."
   },
   "about": {
     "version": "Versjon {{version}}",

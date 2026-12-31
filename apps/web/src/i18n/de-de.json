@@ -44,12 +44,12 @@
   "buttons": {
     "ok": "OK",
     "cancel": "Abbrechen",
-    "yes": "Ja",
-    "no": "Nein"
+    "accept": "Akzeptieren"
   },
   "cookies": {
     "title": "Cookies",
-    "question": "Wir verwenden Cookies von Google Analytics, um zu sehen, wie das Spiel genutzt wird. Möchten Sie diese zulassen?"
+    "question": "Dieses Programm verwendet Cookies, um Spieldaten zu erfassen und Ihr Spiel beim nächsten Besuch oder nach dem Neuladen fortzusetzen.",
+    "details": "Weitere Informationen finden Sie in den <terms>Nutzungsbedingungen</terms> und in der <privacy>Datenschutzerklärung</privacy>."
   },
   "about": {
     "version": "Version {{version}}",
