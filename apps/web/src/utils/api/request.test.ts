@@ -16,6 +16,18 @@ const createAdapter = (...statuses: number[]) =>
 describe('createRequest', () => {
   beforeEach(() => vi.clearAllMocks())
 
+  it('answers the same in production, where nothing is logged', async () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    const log = vi.spyOn(console, 'log')
+
+    const response = await createRequest({ adapter: createAdapter(200) }).get('/board/a')
+
+    expect(response.data).toBe('moved')
+    expect(log).not.toHaveBeenCalled()
+    log.mockRestore()
+    vi.unstubAllEnvs()
+  })
+
   it.each([404, 405])('wakes the worker and sends a %i request again', async (status) => {
     const adapter = createAdapter(status, 200)
 
